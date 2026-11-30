@@ -333,52 +333,29 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": [
-    "LocalBusiness",
-    "HomeAndConstructionBusiness"
-   ],
-   "@id": "https://amalfibg.com/west-palm-beach#business",
-   "name": "Amalfi Group \u2014 West Palm Beach",
-   "description": "Commercial mechanical services in West Palm Beach \u2014 Clematis Street, Rosemary Square, downtown office and the Palm Beach island estates. Survey at no cost.",
+   "@type": "Service",
+   "@id": "https://amalfibg.com/west-palm-beach#service",
+   "name": "Building and estate services in West Palm Beach",
+   "serviceType": "Estate care, mechanical and construction services",
+   "description": "Commercial mechanical services in West Palm Beach — Clematis Street, Rosemary Square, downtown office and the Palm Beach island estates. Survey at no cost.",
    "url": "https://amalfibg.com/west-palm-beach",
-   "email": "hello@amalfibg.com",
-   "priceRange": "$$$",
-   "parentOrganization": {
+   "provider": {
     "@type": "Organization",
     "@id": "https://amalfibg.com/#organization",
     "name": "Amalfi Group",
-    "url": "https://amalfibg.com/"
+    "url": "https://amalfibg.com/",
+    "email": "hello@amalfibg.com",
+    "telephone": "+1-754-432-2225"
    },
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "West Palm Beach",
-    "addressRegion": "FL",
-    "addressCountry": "US"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 26.7153,
-    "longitude": -80.0534
-   },
-   "areaServed": {
-    "@type": "City",
-    "name": "West Palm Beach, Florida"
-   },
-   "openingHoursSpecification": [
+   "areaServed": [
     {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-     ],
-     "opens": "00:00",
-     "closes": "23:59",
-     "description": "24-hour emergency dispatch"
+     "@type": "City",
+     "name": "West Palm Beach",
+     "addressRegion": "FL"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Palm Beach County, Florida"
     }
    ],
    "hasOfferCatalog": {
@@ -418,8 +395,7 @@
       }
      }
     ]
-   },
-   "telephone": "+1-754-432-2225"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -462,7 +438,7 @@
      "name": "Do you charge for the survey in West Palm Beach?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Every engagement begins with a survey at no cost, and the written report is yours whether or not you engage us. For a commercial building that means an equipment inventory \u2014 make, model, serial, age, tonnage, refrigerant and condition of every unit, with a repair-or-replace list in priority order. For a residence it is a condition walk of the exterior, the systems and the waterfront structures."
+      "text": "No. Every engagement begins with a survey at no cost, and the written report is yours whether or not you engage us. For a commercial building that means an equipment inventory — make, model, serial, age, tonnage, refrigerant and condition of every unit, with a repair-or-replace list in priority order. For a residence it is a condition walk of the exterior, the systems and the waterfront structures."
      }
     },
     {
@@ -488,7 +464,7 @@
    "@id": "https://amalfibg.com/west-palm-beach#page",
    "url": "https://amalfibg.com/west-palm-beach",
    "name": "Commercial HVAC & Estate Services in West Palm Beach",
-   "description": "Commercial mechanical services in West Palm Beach \u2014 Clematis Street, Rosemary Square, downtown office and the Palm Beach island estates. Survey at no cost.",
+   "description": "Commercial mechanical services in West Palm Beach — Clematis Street, Rosemary Square, downtown office and the Palm Beach island estates. Survey at no cost.",
    "inLanguage": "en-US",
    "isPartOf": {
     "@id": "https://amalfibg.com/#website"

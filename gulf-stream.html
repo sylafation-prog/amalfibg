@@ -408,49 +408,29 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": [
-    "LocalBusiness",
-    "HomeAndConstructionBusiness"
-   ],
-   "@id": "https://amalfibg.com/gulf-stream#business",
-   "name": "Amalfi Group \u2014 Gulf Stream",
-   "description": "Year-round estate care in the Town of Gulf Stream, Florida \u2014 where landscape maintenance is a regulated activity and the season closes the Saturday window from 1 December to 1 May.",
+   "@type": "Service",
+   "@id": "https://amalfibg.com/gulf-stream#service",
+   "name": "Building and estate services in Gulf Stream",
+   "serviceType": "Estate care, mechanical and construction services",
+   "description": "Year-round estate care in the Town of Gulf Stream, Florida — where landscape maintenance is a regulated activity and the season closes the Saturday window from 1 December to 1 May.",
    "url": "https://amalfibg.com/gulf-stream",
-   "email": "hello@amalfibg.com",
-   "priceRange": "$$$",
-   "parentOrganization": {
-    "@id": "https://amalfibg.com/#organization"
+   "provider": {
+    "@type": "Organization",
+    "@id": "https://amalfibg.com/#organization",
+    "name": "Amalfi Group",
+    "url": "https://amalfibg.com/",
+    "email": "hello@amalfibg.com",
+    "telephone": "+1-754-432-2225"
    },
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Gulf Stream",
-    "addressRegion": "FL",
-    "addressCountry": "US"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 26.4917,
-    "longitude": -80.0617
-   },
-   "areaServed": {
-    "@type": "City",
-    "name": "Gulf Stream, Florida"
-   },
-   "openingHoursSpecification": [
+   "areaServed": [
     {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-     ],
-     "opens": "00:00",
-     "closes": "23:59",
-     "description": "24-hour emergency dispatch. Work in Gulf Stream is scheduled within the Town's permitted working hours."
+     "@type": "City",
+     "name": "Gulf Stream",
+     "addressRegion": "FL"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Palm Beach County, Florida"
     }
    ],
    "hasOfferCatalog": {
@@ -510,8 +490,7 @@
       }
      }
     ]
-   },
-   "telephone": "+1-754-432-2225"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -542,13 +521,13 @@
    "@id": "https://amalfibg.com/gulf-stream#page",
    "url": "https://amalfibg.com/gulf-stream",
    "name": "Estate Care in Gulf Stream, Florida",
-   "description": "Year-round estate care in the Town of Gulf Stream, Florida \u2014 where landscape maintenance is a regulated activity and the season closes the Saturday window from 1 December to 1 May.",
+   "description": "Year-round estate care in the Town of Gulf Stream, Florida — where landscape maintenance is a regulated activity and the season closes the Saturday window from 1 December to 1 May.",
    "inLanguage": "en-US",
    "isPartOf": {
     "@id": "https://amalfibg.com/#website"
    },
    "about": {
-    "@id": "https://amalfibg.com/gulf-stream#business"
+    "@id": "https://amalfibg.com/gulf-stream#service"
    },
    "breadcrumb": {
     "@id": "https://amalfibg.com/gulf-stream#breadcrumbs"
@@ -566,7 +545,7 @@
      "name": "Can a landscape crew work on a Saturday in Gulf Stream?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Between 1 May and 1 December, yes \u2014 non-holiday Saturdays, 8am to 5pm. Between 1 December and 1 May, no. The Town Code defines planting, pruning, mowing and grinding as regulated activities on the same schedule as construction, and in that period Saturday work is permitted only inside a fully enclosed structure with no detectable noise, dust, odour, vibration or light reaching any other property. Sunday work is not permitted in either period."
+      "text": "Between 1 May and 1 December, yes — non-holiday Saturdays, 8am to 5pm. Between 1 December and 1 May, no. The Town Code defines planting, pruning, mowing and grinding as regulated activities on the same schedule as construction, and in that period Saturday work is permitted only inside a fully enclosed structure with no detectable noise, dust, odour, vibration or light reaching any other property. Sunday work is not permitted in either period."
      }
     },
     {
@@ -598,7 +577,7 @@
      "name": "Do contractors have to register with the Town of Gulf Stream?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Every contractor, regardless of licence type, must register with the Town \u2014 there is no fee \u2014 and keep insurance and bond current with both Palm Beach County and the Town, or permits are denied. A third violation of the construction rules can revoke that registration."
+      "text": "Yes. Every contractor, regardless of licence type, must register with the Town — there is no fee — and keep insurance and bond current with both Palm Beach County and the Town, or permits are denied. A third violation of the construction rules can revoke that registration."
      }
     },
     {

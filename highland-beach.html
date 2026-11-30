@@ -393,49 +393,29 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": [
-    "LocalBusiness",
-    "HomeAndConstructionBusiness"
-   ],
-   "@id": "https://amalfibg.com/highland-beach#business",
-   "name": "Amalfi Group \u2014 Highland Beach",
-   "description": "Year-round care for Highland Beach residences and condominium associations \u2014 a town of 4,295 people, 43.7% of its housing vacant, under a published construction site handbook.",
+   "@type": "Service",
+   "@id": "https://amalfibg.com/highland-beach#service",
+   "name": "Building and estate services in Highland Beach",
+   "serviceType": "Estate care, mechanical and construction services",
+   "description": "Year-round care for Highland Beach residences and condominium associations — a town of 4,295 people, 43.7% of its housing vacant, under a published construction site handbook.",
    "url": "https://amalfibg.com/highland-beach",
-   "email": "hello@amalfibg.com",
-   "priceRange": "$$$",
-   "parentOrganization": {
-    "@id": "https://amalfibg.com/#organization"
+   "provider": {
+    "@type": "Organization",
+    "@id": "https://amalfibg.com/#organization",
+    "name": "Amalfi Group",
+    "url": "https://amalfibg.com/",
+    "email": "hello@amalfibg.com",
+    "telephone": "+1-754-432-2225"
    },
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Highland Beach",
-    "addressRegion": "FL",
-    "addressCountry": "US"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 26.402,
-    "longitude": -80.0642
-   },
-   "areaServed": {
-    "@type": "City",
-    "name": "Highland Beach, Florida"
-   },
-   "openingHoursSpecification": [
+   "areaServed": [
     {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-     ],
-     "opens": "00:00",
-     "closes": "23:59",
-     "description": "24-hour emergency dispatch. Work in Highland Beach is scheduled within the Town's permitted working hours."
+     "@type": "City",
+     "name": "Highland Beach",
+     "addressRegion": "FL"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Palm Beach County, Florida"
     }
    ],
    "hasOfferCatalog": {
@@ -502,8 +482,7 @@
       }
      }
     ]
-   },
-   "telephone": "+1-754-432-2225"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -534,13 +513,13 @@
    "@id": "https://amalfibg.com/highland-beach#page",
    "url": "https://amalfibg.com/highland-beach",
    "name": "Estate Care in Highland Beach, Florida",
-   "description": "Year-round care for Highland Beach residences and condominium associations \u2014 a town of 4,295 people, 43.7% of its housing vacant, under a published construction site handbook.",
+   "description": "Year-round care for Highland Beach residences and condominium associations — a town of 4,295 people, 43.7% of its housing vacant, under a published construction site handbook.",
    "inLanguage": "en-US",
    "isPartOf": {
     "@id": "https://amalfibg.com/#website"
    },
    "about": {
-    "@id": "https://amalfibg.com/highland-beach#business"
+    "@id": "https://amalfibg.com/highland-beach#service"
    },
    "breadcrumb": {
     "@id": "https://amalfibg.com/highland-beach#breadcrumbs"
@@ -582,7 +561,7 @@
      "name": "Why is beachfront lighting switched off for much of the year in Highland Beach?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ordinance 554 requires all beachfront lighting off from dusk to dawn between 1 March and 31 October \u2014 eight months of the year. It reaches landscape and architectural lighting on the ocean side of a property, not only floodlights, which is why a lighting scheme here is best designed once to comply rather than adjusted each spring."
+      "text": "Ordinance 554 requires all beachfront lighting off from dusk to dawn between 1 March and 31 October — eight months of the year. It reaches landscape and architectural lighting on the ocean side of a property, not only floodlights, which is why a lighting scheme here is best designed once to comply rather than adjusted each spring."
      }
     },
     {

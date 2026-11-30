@@ -333,52 +333,29 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": [
-    "LocalBusiness",
-    "HomeAndConstructionBusiness"
-   ],
-   "@id": "https://amalfibg.com/miami#business",
-   "name": "Amalfi Group \u2014 Miami",
-   "description": "Commercial mechanical services across Miami \u2014 Brickell, Downtown, Wynwood and Coral Gables. Chilled water plants, restaurant refrigeration, service agreements.",
+   "@type": "Service",
+   "@id": "https://amalfibg.com/miami#service",
+   "name": "Building and estate services in Miami",
+   "serviceType": "Estate care, mechanical and construction services",
+   "description": "Commercial mechanical services across Miami — Brickell, Downtown, Wynwood and Coral Gables. Chilled water plants, restaurant refrigeration, service agreements.",
    "url": "https://amalfibg.com/miami",
-   "email": "hello@amalfibg.com",
-   "priceRange": "$$$",
-   "parentOrganization": {
+   "provider": {
     "@type": "Organization",
     "@id": "https://amalfibg.com/#organization",
     "name": "Amalfi Group",
-    "url": "https://amalfibg.com/"
+    "url": "https://amalfibg.com/",
+    "email": "hello@amalfibg.com",
+    "telephone": "+1-754-432-2225"
    },
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Miami",
-    "addressRegion": "FL",
-    "addressCountry": "US"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 25.7617,
-    "longitude": -80.1918
-   },
-   "areaServed": {
-    "@type": "City",
-    "name": "Miami, Florida"
-   },
-   "openingHoursSpecification": [
+   "areaServed": [
     {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-     ],
-     "opens": "00:00",
-     "closes": "23:59",
-     "description": "24-hour emergency dispatch"
+     "@type": "City",
+     "name": "Miami",
+     "addressRegion": "FL"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Miami-Dade County, Florida"
     }
    ],
    "hasOfferCatalog": {
@@ -418,8 +395,7 @@
       }
      }
     ]
-   },
-   "telephone": "+1-754-432-2225"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -462,7 +438,7 @@
      "name": "Do you charge for the survey in Miami?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Every engagement begins with a survey at no cost, and the written report is yours whether or not you engage us. For a commercial building that means an equipment inventory \u2014 make, model, serial, age, tonnage, refrigerant and condition of every unit, with a repair-or-replace list in priority order. For a residence it is a condition walk of the exterior, the systems and the waterfront structures."
+      "text": "No. Every engagement begins with a survey at no cost, and the written report is yours whether or not you engage us. For a commercial building that means an equipment inventory — make, model, serial, age, tonnage, refrigerant and condition of every unit, with a repair-or-replace list in priority order. For a residence it is a condition walk of the exterior, the systems and the waterfront structures."
      }
     },
     {
@@ -488,7 +464,7 @@
    "@id": "https://amalfibg.com/miami#page",
    "url": "https://amalfibg.com/miami",
    "name": "Commercial HVAC & Building Services in Miami",
-   "description": "Commercial mechanical services across Miami \u2014 Brickell, Downtown, Wynwood and Coral Gables. Chilled water plants, restaurant refrigeration, service agreements.",
+   "description": "Commercial mechanical services across Miami — Brickell, Downtown, Wynwood and Coral Gables. Chilled water plants, restaurant refrigeration, service agreements.",
    "inLanguage": "en-US",
    "isPartOf": {
     "@id": "https://amalfibg.com/#website"
