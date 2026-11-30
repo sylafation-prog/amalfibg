@@ -463,14 +463,44 @@
 </footer>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"AboutPage",
-  "@id":"https://amalfibg.com/about#page",
-  "url":"https://amalfibg.com/about",
-  "name":"Our standard",
-  "inLanguage":"en-US",
-  "isPartOf":{"@id":"https://amalfibg.com/#website"},
-  "about":{"@id":"https://amalfibg.com/#organization"}
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "AboutPage",
+   "@id": "https://amalfibg.com/about#page",
+   "url": "https://amalfibg.com/about",
+   "name": "Our standard",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://amalfibg.com/#website"
+   },
+   "about": {
+    "@id": "https://amalfibg.com/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://amalfibg.com/about#breadcrumbs"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://amalfibg.com/about#breadcrumbs",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://amalfibg.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Our standard",
+     "item": "https://amalfibg.com/about"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
