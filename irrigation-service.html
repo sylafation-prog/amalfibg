@@ -255,7 +255,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
               <option>Something else</option>
             </select>
           </div>
-          <div><label for="iv-email">Email <span class="opt">optional</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true"></div>
           <div class="f-full"><label for="iv-notes">Notes <span class="opt">optional</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
           <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
           <p class="f-full iv-error" id="iv-error" role="alert" hidden></p>
@@ -680,7 +680,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     if(!v.name){flag(form.elements.name,null,'Please add your name.');}
     if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a mobile number we can text, with the area code.');}
     if(!v.address){flag(form.elements.address,null,'Please add the property address or neighbourhood.');}
-    if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right. Correct it, or leave it empty.');}
+    if(!v.email){flag(form.elements.email,null,'Please add your email for the visit confirmation.');}
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
     if(problems.length){
       showError(problems.length===1?problems[0].msg:'A few things are missing: '+problems.map(function(p){return p.msg.replace(/^Please /,'').replace(/\.$/,'');}).join('; ')+'.');
       try{problems[0].focus.focus();}catch(e){}
