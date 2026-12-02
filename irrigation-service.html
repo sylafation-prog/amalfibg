@@ -686,7 +686,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       try{problems[0].focus.focus();}catch(e){}
       return null;
     }
-    v.urgency=URGENT_ISSUES[v.issue]?'Urgent – this week':'Soon';
+    v.urgency=URGENT_ISSUES[v.issue]?'Urgent':'This week';
     return v;
   }
 
@@ -719,8 +719,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     if(!emailOn&&!PORTAL_LEAD_URL){showError(FAIL);return;}
 
     var lead={
-      name:v.name,company:'',email:v.email,phone:v.phone,
-      city:v.address,division:DIVISION,urgency:v.urgency,
+      name:v.name,company:'Irrigation visit',email:v.email,phone:v.phone,
+      city:String(v.address).slice(0,80),division:'Estates — private residence',urgency:v.urgency,
       notes:'Preferred: '+v.dayLabel+' '+v.window
         +' | Issue: '+(v.issue||'Not specified')
         +' | Address: '+v.address
