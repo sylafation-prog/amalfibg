@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Irrigation Service &amp; Sprinkler Repair | Amalfi Group</title>
-<meta name="description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems from Jupiter to Miami. Pick a day and a window, and we text to confirm the visit.">
+<meta name="description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems in Fort Lauderdale, Lighthouse Point and Hillsboro Beach. Pick a day and a window, and we text to confirm the visit.">
 <link rel="canonical" href="https://amalfibg.com/irrigation-service">
 <meta name="robots" content="noindex,follow">
 <meta property="og:title" content="Irrigation, put right — Amalfi Group">
-<meta property="og:description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems from Jupiter to Miami. Pick a day and a window, and we text to confirm the visit.">
+<meta property="og:description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems in Fort Lauderdale, Lighthouse Point and Hillsboro Beach. Pick a day and a window, and we text to confirm the visit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amalfibg.com/irrigation-service">
 <meta property="og:site_name" content="Amalfi Group">
@@ -206,14 +206,14 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
   <section class="rail hero center" style="padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(26px,3vw,40px)">
     <svg class="arch" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 25 V13 a18 12 0 0 1 36 0 V25" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-    <p class="label">Irrigation service &middot; Jupiter to Miami</p>
+    <p class="label">Irrigation service &middot; Fort Lauderdale to Hillsboro Beach</p>
     <h1 style="margin-top:20px">Irrigation, put right.</h1>
     <p class="lede">Repairs and re-tuning for residential and estate sprinkler systems. Parts and pumps on the van, and same-day calls where we can. The first walk-through of your system is complimentary.</p>
     <div class="actions" style="margin-top:30px">
       <a class="btn btn-primary" href="#book">Book a visit</a>
       <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
     </div>
-    <p class="small iv-towns">Boca Raton &middot; Delray Beach &middot; Gulf Stream &middot; Manalapan &middot; Palm Beach &middot; Jupiter &middot; Fort Lauderdale &middot; Lighthouse Point &middot; Hillsboro Beach</p>
+    <p class="small iv-towns">Rio Vista &middot; Las Olas Isles &middot; Harbor Beach &middot; Coral Ridge &middot; Bay Colony &middot; Lighthouse Point &middot; Hillsboro Beach</p>
   </section>
 
   <section class="sec" id="book" style="padding-top:clamp(14px,2vw,28px)">
@@ -262,6 +262,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           <div class="f-full">
             <button class="btn btn-primary" type="submit" id="iv-submit" style="width:100%">Request this visit</button>
             <p class="small center" style="margin-top:12px">Complimentary walk-through. We&rsquo;ll text to confirm the time.</p>
+            <p class="small center" id="iv-after" hidden style="margin-top:6px">The office is closed for the evening. Book here and we will confirm first thing in the morning. Water running that will not stop? Call (754) 432-2225.</p>
           </div>
         </form>
         <noscript><p class="small" style="margin-top:16px">This form needs JavaScript. Call <a href="tel:+17544322225">(754) 432-2225</a> and we will book the visit by phone.</p></noscript>
@@ -381,7 +382,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           <p>Yes. Full installations and redesigns, as well as repairs. Choose &ldquo;New installation or redesign&rdquo; when you book and we will walk the property with that in mind.</p>
         </details>
         <details><summary>Which areas do you cover?</summary>
-          <p>Jupiter to Miami. Most often Jupiter, Palm Beach, Manalapan, Gulf Stream, Delray Beach, Boca Raton, Hillsboro Beach, Lighthouse Point and Fort Lauderdale, including Rio Vista, Las Olas Isles and Harbor Beach.</p>
+          <p>Irrigation visits are booked in Broward: Fort Lauderdale, including Rio Vista, Las Olas Isles, Harbor Beach, Coral Ridge and Bay Colony, Lighthouse Point and Hillsboro Beach. Our estate programmes run from Jupiter to Miami.</p>
         </details>
       </div>
     </div>
@@ -499,10 +500,16 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     if(!y||!m||!d){y=now.getFullYear();m=now.getMonth()+1;d=now.getDate();}
     return Date.UTC(y,m-1,d);
   }
+  // First day the office will take a visit. Set it to a date (YYYY-MM-DD) to
+  // hold bookings until then, or '' to start from tomorrow.
+  var FIRST_BOOKABLE='2026-12-10';
   function upcomingDays(){
-    var base=floridaToday(),out=[],i,dt;
-    for(i=1;i<=10;i++){
-      dt=new Date(base+i*86400000);
+    var base=floridaToday()+86400000,out=[],dt,first;
+    if(FIRST_BOOKABLE){
+      first=Date.UTC(+FIRST_BOOKABLE.slice(0,4),+FIRST_BOOKABLE.slice(5,7)-1,+FIRST_BOOKABLE.slice(8,10));
+      if(first>base){base=first;}
+    }
+    for(dt=new Date(base);out.length<10;dt=new Date(dt.getTime()+86400000)){
       if(dt.getUTCDay()===0){continue;}
       out.push({
         iso:dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate()),
@@ -512,6 +519,17 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     return out;
   }
   var DAYS=upcomingDays();
+  // Outside Mon–Sat 8am–6pm in Florida, point people to the form; calls stay open for emergencies.
+  (function afterHours(){
+    try{
+      var f=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hour12:false,weekday:'short'}).formatToParts(new Date()),h=12,wd='Mon',i;
+      for(i=0;i<f.length;i++){if(f[i].type==='hour'){h=+f[i].value%24;}if(f[i].type==='weekday'){wd=f[i].value;}}
+      if(wd==='Sun'||h<8||h>=18){
+        var n=document.getElementById('iv-after');if(n){n.hidden=false;}
+        var c=document.querySelector('#iv-bar a[href^="tel:"]');if(c){c.textContent='Emergency';}
+      }
+    }catch(e){}
+  })();
   (function renderDays(){
     var i,l,inp,sp;
     for(i=0;i<DAYS.length;i++){
