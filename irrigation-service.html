@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Irrigation Service &amp; Sprinkler Repair | Amalfi Group</title>
+<meta name="description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems from Jupiter to Miami. Pick a day and a window, and we text to confirm the visit.">
+<link rel="canonical" href="https://amalfibg.com/irrigation-service">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="Irrigation, put right — Amalfi Group">
+<meta property="og:description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems from Jupiter to Miami. Pick a day and a window, and we text to confirm the visit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amalfibg.com/irrigation-service">
+<meta property="og:site_name" content="Amalfi Group">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://amalfibg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F2EB">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=16">
+<style>
+/* Page-only styles for the booking form. Everything else is styles.css. */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#book{scroll-margin-top:84px}
+.iv-towns{max-width:60ch;margin:26px auto 0;text-align:center;text-wrap:balance}
+
+.iv-set{border:0;margin:0;padding:0;min-width:0}
+.iv-set legend,label .opt{font-family:var(--util);font-weight:400;font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.iv-set legend{padding:0;margin-bottom:10px}
+label .opt{opacity:.75;margin-left:6px;letter-spacing:.14em}
+.iv-set[aria-invalid="true"] legend{color:var(--terra)}
+input[aria-invalid="true"]{border-color:var(--terra)}
+#visit textarea{min-height:64px}
+
+.chips{display:grid;gap:8px}
+.chips-days{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chips-win{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{position:relative;margin:0;letter-spacing:0;text-transform:none;cursor:pointer}
+.chip-wide{grid-column:1 / -1}
+.chip input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:8px 6px;
+  border:1px solid var(--line);background:var(--stone);color:var(--ink);text-align:center;
+  font-family:var(--util);font-weight:400;font-size:.84rem;letter-spacing:.03em;line-height:1.25;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.chip span b{font-weight:400}
+.chip span i{font-style:normal;font-weight:300;font-size:.76rem;opacity:.8}
+.chip:hover span{border-color:var(--oliva)}
+.chip input:checked + span{background:var(--oliva);border-color:var(--oliva);color:var(--stone)}
+.chip input:focus-visible + span{outline:2px solid var(--oliva);outline-offset:2px}
+@media (max-width:520px){.chips-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.iv-error{margin:0;padding:12px 14px;border:1px solid var(--terra);color:var(--terra);font-family:var(--util);font-size:.9rem;line-height:1.5}
+.iv-done{text-align:center;padding-block:clamp(16px,3vw,34px)}
+.iv-done:focus{outline:none}
+.iv-done h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:6px}
+.iv-done p{margin-top:16px;color:var(--ink-2)}
+
+/* how-it-works inside the side panel */
+.panel .steps{gap:18px}
+.panel .steps li{padding:0;gap:16px}
+.panel .steps strong{font-size:1.08rem}
+.panel .steps span{font-size:.98rem;display:block;margin-top:2px}
+
+/* what we fix */
+.fixes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px;
+  box-shadow:0 1px 2px var(--shadow),0 18px 36px -24px var(--shadow-deep)}
+.fixes li{background:var(--card);padding:24px 22px;min-width:0}
+.fixes strong{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem;line-height:1.25;letter-spacing:.015em}
+.fixes span{display:block;margin-top:8px;font-family:var(--util);font-weight:300;font-size:.88rem;line-height:1.55;color:var(--muted)}
+@media (max-width:980px){.fixes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fixes li{padding:18px 16px}.fixes strong{font-size:1rem}.fixes span{font-size:.84rem}}
+
+/* sticky booking bar, phones only */
+.iv-bar{display:none}
+@media (max-width:760px){
+  .iv-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1.7fr 1fr;gap:10px;
+    padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--stone) 96%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+    transition:transform .22s ease,opacity .22s ease}
+  .iv-bar .btn{padding-inline:12px}
+  .iv-bar .btn-ghost{background:var(--card)}
+  .iv-bar.is-away{transform:translateY(110%);opacity:0;pointer-events:none}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="rail hwrap">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 100 124" aria-hidden="true"><path d="M16 114 V58 a34 34 0 0 1 68 0 V114 H76 V58 a26 26 0 0 0 -52 0 V114 Z" fill="currentColor"/><path d="M45 19 L55 19 L53.5 47 L46.5 47 Z" fill="currentColor"/><rect x="10" y="118" width="80" height="3.6" fill="currentColor"/></svg>
+      <b>Amalfi <small>Group</small></b>
+    </a>
+    <nav class="main">
+      <div class="hasmenu">
+        <a href="estates">Estates</a>
+        <div class="menu m1">
+          <a href="estate-renovation">Estate renovation</a>
+          <a href="seawall-and-dock-care">Seawall &amp; dock care</a>
+          <a href="home-watch">Home watch</a>
+          <a href="glass-restoration">Glass restoration</a>
+          <a href="pool-and-water-features">Pool &amp; water features</a>
+          <a href="grounds-oversight">Grounds oversight</a>
+          <a href="irrigation">Irrigation</a>
+          <a href="holiday-lighting">Holiday lighting</a>
+          <a href="interior-systems">Interior systems</a>
+        </div>
+      </div>
+      <a href="mechanical">Mechanical</a>
+      <div class="hasmenu">
+        <a href="construction">Construction</a>
+        <div class="menu">
+          <a href="building-a-custom-home-south-florida">Building a custom home</a>
+          <a href="condo-renovation">Condominium renovation</a>
+          <a href="waterfront-estate-construction">Waterfront estates</a>
+          <a href="condominium-compliance-florida">Condominium compliance</a>
+          <a href="home-additions-and-second-storey">Additions &amp; second storey</a>
+          <a href="broward-25-year-building-safety-inspection">Commercial recertification</a>
+          <a href="before-you-buy-the-land">Before you buy the land</a>
+          <a href="building-in-south-florida">Everything before you build</a>
+        </div>
+      </div>
+      <div class="hasmenu">
+        <a href="trades">Trades</a>
+        <div class="menu">
+          <a href="painting">Painting &amp; coatings</a>
+          <a href="caulking">Caulking &amp; sealants</a>
+          <a href="stone-care">Stone &amp; terrace care</a>
+          <a href="metalwork">Metalwork care</a>
+          <a href="historic">Historic &amp; landmark</a>
+          <a href="irrigation">Irrigation</a>
+          <a href="commercial-irrigation">Commercial irrigation</a>
+          <a href="holiday-lighting">Holiday lighting</a>
+          <a href="systems">Systems &amp; controls</a>
+          <a href="restoration">Restoration</a>
+        </div>
+      </div>
+      <a href="gallery">Work</a>
+      <a href="about">Standard</a>
+      <a href="insights">Notes</a>
+      <a href="locations">Locations</a>
+    </nav>
+    <div class="hcta">
+      <a class="login" href="https://portal.amalfibg.com/">Client login</a>
+      <a class="btn btn-primary" href="#book">Book a visit</a>
+    </div>
+    <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Menu">
+    <label for="navtoggle" class="burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav class="drawer">
+      <a href="estates">Estates</a>
+      <a class="d-sub" href="estate-renovation">Estate renovation</a>
+      <a class="d-sub" href="seawall-and-dock-care">Seawall &amp; dock care</a>
+      <a class="d-sub" href="home-watch">Home watch</a>
+      <a class="d-sub" href="glass-restoration">Glass restoration</a>
+      <a class="d-sub" href="pool-and-water-features">Pool &amp; water features</a>
+      <a class="d-sub" href="grounds-oversight">Grounds oversight</a>
+      <a class="d-sub" href="irrigation">Irrigation</a>
+      <a class="d-sub" href="holiday-lighting">Holiday lighting</a>
+      <a class="d-sub" href="interior-systems">Interior systems</a>
+      <a href="mechanical">Mechanical</a>
+      <a href="construction">Construction</a>
+      <a class="d-sub" href="building-a-custom-home-south-florida">Building a custom home</a>
+      <a class="d-sub" href="waterfront-estate-construction">Waterfront estates</a>
+      <a class="d-sub" href="home-additions-and-second-storey">Additions &amp; second storey</a>
+      <a class="d-sub" href="before-you-buy-the-land">Before you buy the land</a>
+      <a class="d-sub" href="building-in-south-florida">Everything before you build</a>
+      <a class="d-sub" href="condo-renovation">Condominium renovation</a>
+      <a class="d-sub" href="condominium-compliance-florida">Condominium compliance</a>
+      <a class="d-sub" href="broward-25-year-building-safety-inspection">Commercial recertification</a>
+      <a href="trades">Trades</a>
+      <a class="d-sub" href="painting">Painting &amp; coatings</a>
+      <a class="d-sub" href="caulking">Caulking &amp; sealants</a>
+      <a class="d-sub" href="stone-care">Stone &amp; terrace care</a>
+      <a class="d-sub" href="metalwork">Metalwork care</a>
+      <a class="d-sub" href="historic">Historic &amp; landmark</a>
+      <a class="d-sub" href="irrigation">Irrigation</a>
+      <a class="d-sub" href="commercial-irrigation">Commercial irrigation</a>
+      <a class="d-sub" href="holiday-lighting">Holiday lighting</a>
+      <a class="d-sub" href="systems">Systems &amp; controls</a>
+      <a class="d-sub" href="window-and-glass-care">Window &amp; glass care</a>
+      <a class="d-sub" href="exterior-washing">Exterior washing</a>
+      <a class="d-sub" href="collector-garage">Collector garages</a>
+      <a class="d-sub" href="restoration">Restoration</a>
+      <a href="gallery">Selected work</a>
+      <a href="about">Our standard</a>
+      <a href="insights">Field notes</a>
+      <a href="locations">Locations</a>
+      <a href="coverage">Coverage</a>
+      <a href="contact">Enquire</a>
+      <a href="https://portal.amalfibg.com/">Client login</a>
+      <a class="d-mail" href="mailto:hello@amalfibg.com">hello@amalfibg.com</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="rail hero center" style="padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(26px,3vw,40px)">
+    <svg class="arch" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 25 V13 a18 12 0 0 1 36 0 V25" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+    <p class="label">Irrigation service &middot; Jupiter to Miami</p>
+    <h1 style="margin-top:20px">Irrigation, put right.</h1>
+    <p class="lede">Repairs and re-tuning for residential and estate sprinkler systems. A technician arrives with parts and pumps on the van, and we take same-day calls where we can.</p>
+    <div class="actions" style="margin-top:30px">
+      <a class="btn btn-primary" href="#book">Book a visit</a>
+      <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
+    </div>
+    <p class="small iv-towns">Boca Raton &middot; Delray Beach &middot; Gulf Stream &middot; Manalapan &middot; Palm Beach &middot; Jupiter &middot; Fort Lauderdale &middot; Lighthouse Point &middot; Hillsboro Beach</p>
+  </section>
+
+  <section class="sec" id="book" style="padding-top:clamp(14px,2vw,28px)">
+    <div class="rail two" style="margin-top:0">
+      <div class="formwrap" id="iv-wrap">
+        <h2 style="font-family:var(--display);letter-spacing:.02em;font-size:1.32rem">Book a visit</h2>
+        <p class="small" style="margin-top:8px">Under a minute. Pick a time that suits and we will text to confirm it.</p>
+        <form id="visit" novalidate>
+          <fieldset class="f-full iv-set" id="iv-dayset">
+            <legend>Preferred day</legend>
+            <div class="chips chips-days" id="iv-days">
+              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available" required><span>Earliest available</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="f-full iv-set" id="iv-winset">
+            <legend>Preferred window</legend>
+            <div class="chips chips-win">
+              <label class="chip"><input type="radio" name="window" value="Morning 8–11" required><span><b>Morning</b><i>8–11</i></span></label>
+              <label class="chip"><input type="radio" name="window" value="Midday 11–2"><span><b>Midday</b><i>11–2</i></span></label>
+              <label class="chip"><input type="radio" name="window" value="Afternoon 2–5"><span><b>Afternoon</b><i>2–5</i></span></label>
+            </div>
+          </fieldset>
+
+          <div><label for="iv-name">Name</label><input id="iv-name" name="name" autocomplete="name" required aria-required="true"></div>
+          <div><label for="iv-phone">Mobile phone</label><input id="iv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true"></div>
+          <div class="f-full"><label for="iv-address">Property address or neighbourhood</label><input id="iv-address" name="address" autocomplete="street-address" required aria-required="true" placeholder="Street address, or simply the neighbourhood"></div>
+          <div>
+            <label for="iv-issue">What&rsquo;s going on</label>
+            <select id="iv-issue" name="issue">
+              <option value="">Select one</option>
+              <option>Zone not coming on</option>
+              <option>Broken heads or leak</option>
+              <option>Pump problem</option>
+              <option>Brown spots</option>
+              <option>Controller or timer</option>
+              <option>Full system check before dry season</option>
+              <option>New installation or redesign</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div><label for="iv-email">Email <span class="opt">optional</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          <div class="f-full"><label for="iv-notes">Notes <span class="opt">optional</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
+          <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
+          <p class="f-full iv-error" id="iv-error" role="alert" hidden></p>
+          <div class="f-full">
+            <button class="btn btn-primary" type="submit" id="iv-submit" style="width:100%">Request this visit</button>
+            <p class="small center" style="margin-top:12px">We&rsquo;ll text to confirm the time. No obligation.</p>
+          </div>
+        </form>
+        <noscript><p class="small" style="margin-top:16px">This form needs JavaScript. Call <a href="tel:+17544322225">(754) 432-2225</a> and we will book the visit by phone.</p></noscript>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h3>How it works</h3>
+          <ol class="steps" style="margin-top:6px">
+            <li><div><strong>Pick a time</strong><span>Choose a day and a window. We text to confirm it.</span></div></li>
+            <li><div><strong>The technician walks the system</strong><span>Every zone, start to finish, and what can be fixed on the visit is fixed on the visit.</span></div></li>
+            <li><div><strong>A photo report in your portal</strong><span>Dated photographs of what was found and what was done, for you or your house manager.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="panel" style="margin-top:22px">
+          <h3>Prefer to talk</h3>
+          <ul>
+            <li style="font-family:var(--display);font-size:1.5rem;letter-spacing:.04em;padding-bottom:4px">
+              <a href="tel:+17544322225" style="color:var(--oliva)">(754) 432-2225</a>
+            </li>
+            <li>Water running and it will not stop? Call rather than book.</li>
+            <li>Language assistance in English, German and Albanian.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="rail">
+      <div class="center">
+        <p class="label">What we fix</p>
+        <h2 style="margin-top:18px">The usual faults, and the stubborn ones</h2>
+      </div>
+      <ul class="fixes">
+        <li><strong>Zones not coming on</strong><span>Wiring, valves or the controller. We trace which.</span></li>
+        <li><strong>Broken and misaligned heads</strong><span>Replaced, levelled and aimed off the house and the glass.</span></li>
+        <li><strong>Leaks and soggy patches</strong><span>Found at the line, not guessed at from the surface.</span></li>
+        <li><strong>Valves and solenoids</strong><span>Stuck open, stuck shut, or weeping between cycles.</span></li>
+        <li><strong>Pumps cycling or losing prime</strong><span>Short-cycling, air in the suction line, pressure that drops away.</span></li>
+        <li><strong>Controllers and rain sensors</strong><span>Reprogrammed, tested and left with a schedule that makes sense.</span></li>
+        <li><strong>Coverage gaps and brown spots</strong><span>Nozzles, pressure and run times matched to the planting.</span></li>
+        <li><strong>Salt-air corrosion</strong><span>Fittings, wire splices and pump hardware on waterfront systems.</span></li>
+      </ul>
+      <p class="small center" style="margin-top:30px">Full installations and redesigns are also available. Choose &ldquo;New installation or redesign&rdquo; <a href="#book">when you book</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="rail">
+      <div class="center">
+        <p class="label">Why Amalfi</p>
+        <h2 style="margin-top:18px">Service kept to the standard of the house</h2>
+      </div>
+      <div class="three">
+        <div>
+          <h3>Every visit is recorded</h3>
+          <p>Dated photographs go into a private client portal after each visit. You, or your house manager, see what was found and what was fixed without having been there.</p>
+        </div>
+        <div>
+          <h3>The whole system, not one head</h3>
+          <p>The technician walks every zone, not only the head you called about. One fault is usually sitting beside a second that has not shown itself yet.</p>
+        </div>
+        <div>
+          <h3>A tidy crew</h3>
+          <p>Uniformed, careful with beds and paving, and the vans are kept clean. Valve boxes are closed and the ground is left as it was found.</p>
+        </div>
+        <div>
+          <h3>Independently owned</h3>
+          <p>Not a franchise. The people who answer the telephone are the people answerable for the work.</p>
+        </div>
+        <div>
+          <h3>Three languages</h3>
+          <p>Language assistance in English, German and Albanian, for owners and for household staff.</p>
+        </div>
+        <div>
+          <h3>One call for the rest of the house</h3>
+          <p>When you want it, the same firm looks after the rest of the property under <a href="estates">Amalfi Estates</a>. Only when you want it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="rail">
+      <div class="two even" style="margin-top:0">
+        <div>
+          <p class="label">On the water</p>
+          <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">Canal and ocean-side systems wear differently</h2>
+          <p style="margin-top:18px;color:var(--ink-2)">Salt air works into wire splices, solenoids and pump hardware long before anything fails outright. Many waterfront systems also draw from a well or from brackish water, which stains, clogs nozzles from the inside and is hard on a pump. We look over the pump, the intake and the filtration as part of the visit, not only the heads.</p>
+        </div>
+        <div>
+          <p class="label">Dry season</p>
+          <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">December to May is when faults show</h2>
+          <p style="margin-top:18px;color:var(--ink-2)">Through the wet months the rain covers for a weak zone. In the dry season, roughly December to May, the same zone turns brown within a fortnight. It is the right moment to have the system walked, and to have the controller set to your county&rsquo;s watering days, which we do on the visit.</p>
+          <p style="margin-top:22px"><a class="btn btn-ghost" href="#book">Book a visit</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="rail narrow">
+      <div class="center">
+        <p class="label">Questions</p>
+        <h2 style="margin-top:18px">Before you book</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Do you give prices over the phone?</summary>
+          <p>We walk the system first, so the answer you get is an accurate one and not a guess. Booking is free and there&rsquo;s no obligation to go ahead with anything we find.</p>
+        </details>
+        <details><summary>Do you work with my landscaper?</summary>
+          <p>Yes. We work alongside your landscape crew and your house manager, and the photo report can be shared with either.</p>
+        </details>
+        <details><summary>Do you install new systems?</summary>
+          <p>Yes. Full installations and redesigns, as well as repairs. Choose &ldquo;New installation or redesign&rdquo; when you book and we will walk the property with that in mind.</p>
+        </details>
+        <details><summary>Which areas do you cover?</summary>
+          <p>Jupiter to Miami. Most often Jupiter, Palm Beach, Manalapan, Gulf Stream, Delray Beach, Boca Raton, Hillsboro Beach, Lighthouse Point and Fort Lauderdale, including Rio Vista, Las Olas Isles and Harbor Beach.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band">
+    <div class="rail">
+      <svg class="arch" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 25 V13 a18 12 0 0 1 36 0 V25" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+      <h2 style="margin-top:0">Have it put right before the dry months</h2>
+      <p class="lede">Pick a day and a window. We will text to confirm.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#book">Book a visit</a>
+        <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="iv-bar" id="iv-bar">
+  <a class="btn btn-primary" href="#book">Book a visit</a>
+  <a class="btn btn-ghost" href="tel:+17544322225" aria-label="Call (754) 432-2225">Call</a>
+</div>
+
+<footer class="site">
+  <div class="rail">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:16px">
+          <svg class="mark" viewBox="0 0 100 124" aria-hidden="true"><path d="M16 114 V58 a34 34 0 0 1 68 0 V114 H76 V58 a26 26 0 0 0 -52 0 V114 Z" fill="currentColor"/><path d="M45 19 L55 19 L53.5 47 L46.5 47 Z" fill="currentColor"/><rect x="10" y="118" width="80" height="3.6" fill="currentColor"/></svg>
+          <b>Amalfi <small>Group</small></b>
+        </a>
+        <p class="small" style="max-width:36ch">Commercial mechanical services, waterfront estate care and construction across South Florida, from Jupiter to Miami and the Keys.</p>
+      </div>
+      <div><h4>Divisions</h4><ul>
+        <li><a href="estates">Estates</a></li>
+        <li><a href="mechanical">Mechanical</a></li>
+        <li><a href="construction">Construction</a></li>
+        <li><a href="building-in-south-florida">Before you build</a></li>
+        <li><a href="trades">All trades</a></li>
+      </ul></div>
+      <div><h4>Trades</h4><ul>
+        <li><a href="painting">Painting</a></li>
+        <li><a href="caulking">Caulking</a></li>
+        <li><a href="stone-care">Stone care</a></li>
+        <li><a href="metalwork">Metalwork</a></li>
+        <li><a href="historic">Historic</a></li>
+        <li><a href="irrigation">Irrigation</a></li>
+        <li><a href="systems">Controls</a></li>
+        <li><a href="restoration">Restoration</a></li>
+      </ul></div>
+      <div><h4>The house</h4><ul>
+        <li><a href="gallery">Selected work</a></li>
+        <li><a href="insights">Field notes</a></li>
+        <li><a href="about">Our standard</a></li>
+        <li><a href="locations">Locations</a></li>
+        <li><a href="coverage">Coverage</a></li>
+        <li><a href="contact">Enquire</a></li>
+      </ul></div>
+      <div><h4>Enquiries</h4><ul>
+        <li><a href="tel:+17544322225">(754) 432-2225</a></li>
+        <li><a href="mailto:hello@amalfibg.com">hello@amalfibg.com</a></li>
+        <li>Fort Lauderdale, Florida</li>
+        <li>Enquiries answered same business day</li>
+        <li><a href="https://www.linkedin.com/company/amalfibg/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61596117256149" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/amalfibg/" rel="noopener">Instagram</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Amalfi Building Group LLC</span>
+      <span>Permitted work is performed by contractors licensed in that trade, pulling their own permits</span>
+      <span><a href="about#licensing">Licensing</a></span>
+      <span><a href="privacy">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ── Same two destinations as the enquiry form on /contact, copied here so that
+  //    page is left alone: the Amalfi portal's public "lead-intake" function, and
+  //    the Web3Forms email to hello@amalfibg.com. Leave PORTAL_LEAD_URL empty ('')
+  //    to switch the portal copy off; the email keeps working either way. ──
+  var PORTAL_LEAD_URL = "https://pmwkpwifksrxjcxcxnjk.supabase.co/functions/v1/lead-intake";
+  var ACCESS_KEY = "f7c030bf-cad5-4f40-bc5f-28b8d6871d6c";
+  var DIVISION = 'Irrigation';
+  var TZ = 'America/New_York';
+
+  var FAIL='We could not send that. Call (754) 432-2225 or write to hello@amalfibg.com and we will take it up at once.';
+
+  var form=document.getElementById('visit'),
+      wrap=document.getElementById('iv-wrap'),
+      errBox=document.getElementById('iv-error'),
+      btn=document.getElementById('iv-submit'),
+      dayBox=document.getElementById('iv-days'),
+      bar=document.getElementById('iv-bar');
+  if(!form){return;}
+
+  // ── Day chips: the next ten days in Florida, Sundays left out. ──
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function pad(n){return (n<10?'0':'')+n;}
+  // Today's date in Florida as a UTC-midnight timestamp, so the arithmetic
+  // below never trips over the visitor's own time zone or a clock change.
+  function floridaToday(){
+    var now=new Date(),y,m,d;
+    try{
+      var parts=new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+      for(var i=0;i<parts.length;i++){
+        if(parts[i].type==='year'){y=+parts[i].value;}
+        if(parts[i].type==='month'){m=+parts[i].value;}
+        if(parts[i].type==='day'){d=+parts[i].value;}
+      }
+    }catch(e){}
+    if(!y||!m||!d){y=now.getFullYear();m=now.getMonth()+1;d=now.getDate();}
+    return Date.UTC(y,m-1,d);
+  }
+  function upcomingDays(){
+    var base=floridaToday(),out=[],i,dt;
+    for(i=1;i<=10;i++){
+      dt=new Date(base+i*86400000);
+      if(dt.getUTCDay()===0){continue;}
+      out.push({
+        iso:dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate()),
+        label:DOW[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()]
+      });
+    }
+    return out;
+  }
+  var DAYS=upcomingDays();
+  (function renderDays(){
+    var i,l,inp,sp;
+    for(i=0;i<DAYS.length;i++){
+      l=document.createElement('label');l.className='chip';
+      inp=document.createElement('input');
+      inp.type='radio';inp.name='day';inp.value=DAYS[i].iso;
+      inp.setAttribute('data-label',DAYS[i].label);
+      sp=document.createElement('span');sp.textContent=DAYS[i].label;
+      l.appendChild(inp);l.appendChild(sp);dayBox.appendChild(l);
+    }
+  })();
+
+  // ── Windows, with the 24-hour start and end used for the calendar link. ──
+  var WINDOWS={'Morning 8–11':['08','11'],'Midday 11–2':['11','14'],'Afternoon 2–5':['14','17']};
+  var URGENT_ISSUES={'Pump problem':1,'Broken heads or leak':1};
+
+  // Campaign tags from the address of this visit (kept for the session).
+  var UTM_KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'];
+  function campaign(){
+    var out={},saved={},i,k,v,q;
+    try{saved=JSON.parse(sessionStorage.getItem('amalfi_utm')||'{}')||{};}catch(e){saved={};}
+    try{q=new URLSearchParams(location.search);}catch(e){q=null;}
+    for(i=0;i<UTM_KEYS.length;i++){
+      k=UTM_KEYS[i];
+      v=(q&&q.get(k))||saved[k];
+      if(v){out[k]=String(v).slice(0,200);}
+    }
+    try{sessionStorage.setItem('amalfi_utm',JSON.stringify(out));}catch(e){}
+    return out;
+  }
+  var utm=campaign();
+  // Google's iOS click identifiers. Sent in the email only: the portal's utm
+  // object is kept to the keys it already receives from /contact.
+  var extraClick=(function(){
+    var out={},q;
+    try{q=new URLSearchParams(location.search);}catch(e){return out;}
+    ['gbraid','wbraid'].forEach(function(k){var v=q.get(k);if(v){out[k]=String(v).slice(0,200);}});
+    return out;
+  })();
+
+  // ── A one-tap "add to calendar" link for the office. ──
+  function calendarLink(d){
+    var iso=d.dayIso,note='';
+    var win=WINDOWS[d.window]||WINDOWS['Morning 8–11'];
+    if(d.dayIso==='earliest'){
+      iso=DAYS.length?DAYS[0].iso:'';
+      win=WINDOWS['Morning 8–11'];
+      note='EARLIEST AVAILABLE requested (prefers '+d.window+'). This slot is a placeholder: '
+        +(DAYS.length?DAYS[0].label:'next working day')+' 8–11. Move it to the real time.\n';
+    }
+    if(!iso){return '';}
+    var ymd=iso.replace(/-/g,'');
+    var details=note
+      +'Requested: '+d.dayLabel+', '+d.window+'\n'
+      +'Issue: '+(d.issue||'Not specified')+'\n'
+      +'Phone: '+d.phone+'\n'
+      +(d.email?'Email: '+d.email+'\n':'')
+      +(d.notes?'Notes: '+d.notes+'\n':'')
+      +'Booked on amalfibg.com/irrigation-service';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      +'&text='+encodeURIComponent('Irrigation visit — '+d.name)
+      +'&dates='+ymd+'T'+win[0]+'0000/'+ymd+'T'+win[1]+'0000'
+      +'&ctz='+encodeURIComponent(TZ)
+      +'&details='+encodeURIComponent(details)
+      +'&location='+encodeURIComponent(d.address);
+  }
+
+  // The portal copy. Resolves true when the portal stored the enquiry; never
+  // rejects, and gives up after 10 seconds, so it can not hold the form up.
+  function sendToPortal(data){
+    if(!PORTAL_LEAD_URL||typeof fetch!=='function'){return Promise.resolve(false);}
+    var body={
+      name:data.name||'',company:data.company||'',email:data.email||'',
+      phone:data.phone||'',city:data.city||'',division:data.division||'',
+      urgency:data.urgency||'',notes:data.notes||'',
+      botcheck:data.botcheck||'',
+      page:String(location.href).slice(0,500),
+      referrer:String(document.referrer||'').slice(0,500),
+      utm:utm
+    };
+    var ctl=typeof AbortController==='function'?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort();},10000):null;
+    return fetch(PORTAL_LEAD_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body),
+      signal:ctl?ctl.signal:undefined
+    }).then(function(r){return r.json().catch(function(){return null;});})
+      .then(function(j){if(timer){clearTimeout(timer);}return !!(j&&j.ok);})
+      .catch(function(){if(timer){clearTimeout(timer);}return false;});
+  }
+
+  // The email to hello@. Resolves true when Web3Forms accepted it. Web3Forms
+  // only requires access_key, so no email address is sent when none was given.
+  function sendEmail(v){
+    var fd=new FormData(),k;
+    fd.append('access_key',ACCESS_KEY);
+    fd.append('subject','[Irrigation visit] '+v.name+' · '+v.dayLabel+' '+v.window+' · '+v.address);
+    fd.append('from_name','Amalfi website');
+    fd.append('name',v.name);
+    fd.append('phone',v.phone);
+    if(v.email){fd.append('email',v.email);fd.append('replyto',v.email);}
+    fd.append('address',v.address);
+    fd.append('issue',v.issue||'Not specified');
+    fd.append('preferred_day',v.dayLabel+(v.dayIso!=='earliest'?' ('+v.dayIso+')':''));
+    fd.append('preferred_window',v.window);
+    fd.append('urgency',v.urgency);
+    if(v.notes){fd.append('notes',v.notes);}
+    fd.append('add_to_calendar',calendarLink(v));
+    fd.append('page',String(location.href).slice(0,500));
+    for(k in utm){if(Object.prototype.hasOwnProperty.call(utm,k)){fd.append(k,utm[k]);}}
+    for(k in extraClick){if(Object.prototype.hasOwnProperty.call(extraClick,k)){fd.append(k,extraClick[k]);}}
+    if(v.botcheck){fd.append('botcheck',v.botcheck);}
+    return fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Accept':'application/json'},
+      body:fd
+    }).then(function(r){return r.json();})
+      .then(function(j){return !!(j&&j.success);})
+      .catch(function(){return false;});
+  }
+
+  function track(name,params){
+    if(typeof window.amalfiTrack==='function'){window.amalfiTrack(name,params);}
+  }
+
+  // form_start: once, on the first real interaction with the form.
+  var started=false;
+  function start(){if(started){return;}started=true;track('form_start',{form_id:'irrigation_visit'});}
+  form.addEventListener('focusin',start);
+  form.addEventListener('change',start);
+  form.addEventListener('input',start);
+  // A corrected field stops being marked as soon as it is touched.
+  form.addEventListener('input',function(e){if(e.target&&e.target.removeAttribute){e.target.removeAttribute('aria-invalid');}});
+  form.addEventListener('change',function(e){
+    var set=e.target&&e.target.closest?e.target.closest('fieldset'):null;
+    if(set){set.removeAttribute('aria-invalid');}
+  });
+
+  function showError(m){errBox.hidden=false;errBox.textContent=m;}
+  function clearErrors(){
+    errBox.hidden=true;errBox.textContent='';
+    var bad=form.querySelectorAll('[aria-invalid="true"]'),i;
+    for(i=0;i<bad.length;i++){bad[i].removeAttribute('aria-invalid');}
+  }
+  function val(name){var el=form.elements[name];return el?String(el.value||'').replace(/^\s+|\s+$/g,'').slice(0,2000):'';}
+
+  // Reads and checks the form. Returns the values, or null after pointing at
+  // the first thing that is missing.
+  function read(){
+    clearErrors();
+    var dayEl=form.querySelector('input[name="day"]:checked'),
+        winEl=form.querySelector('input[name="window"]:checked');
+    var v={
+      dayIso:dayEl?dayEl.value:'',
+      dayLabel:dayEl?(dayEl.getAttribute('data-label')||dayEl.value):'',
+      window:winEl?winEl.value:'',
+      name:val('name'),phone:val('phone'),email:val('email'),
+      address:val('address'),issue:val('issue'),notes:val('notes'),
+      botcheck:form.elements.botcheck&&form.elements.botcheck.checked?'on':''
+    };
+    var problems=[];
+    function flag(el,focusEl,msg){el.setAttribute('aria-invalid','true');problems.push({focus:focusEl||el,msg:msg});}
+    if(!v.dayIso){flag(document.getElementById('iv-dayset'),form.querySelector('input[name="day"]'),'Please choose a day.');}
+    if(!v.window){flag(document.getElementById('iv-winset'),form.querySelector('input[name="window"]'),'Please choose a time window.');}
+    if(!v.name){flag(form.elements.name,null,'Please add your name.');}
+    if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a mobile number we can text, with the area code.');}
+    if(!v.address){flag(form.elements.address,null,'Please add the property address or neighbourhood.');}
+    if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right. Correct it, or leave it empty.');}
+    if(problems.length){
+      showError(problems.length===1?problems[0].msg:'A few things are missing: '+problems.map(function(p){return p.msg.replace(/^Please /,'').replace(/\.$/,'');}).join('; ')+'.');
+      try{problems[0].focus.focus();}catch(e){}
+      return null;
+    }
+    v.urgency=URGENT_ISSUES[v.issue]?'Urgent – this week':'Soon';
+    return v;
+  }
+
+  function succeed(v){
+    var done=document.createElement('div');
+    done.className='iv-done';done.id='iv-done';done.tabIndex=-1;
+    done.setAttribute('role','status');
+    var lab=document.createElement('p');lab.className='label';lab.textContent='Thank you';
+    var h=document.createElement('h2');h.textContent='Requested — '+v.dayLabel+', '+v.window+'.';
+    var p=document.createElement('p');p.textContent='We’ll text you shortly to confirm.';
+    var c=document.createElement('p');c.className='small';
+    c.appendChild(document.createTextNode('Need us sooner? Call '));
+    var a=document.createElement('a');a.href='tel:+17544322225';a.textContent='(754) 432-2225';
+    c.appendChild(a);c.appendChild(document.createTextNode('.'));
+    done.appendChild(lab);done.appendChild(h);done.appendChild(p);done.appendChild(c);
+    while(wrap.firstChild){wrap.removeChild(wrap.firstChild);}
+    wrap.appendChild(done);
+    if(bar){bar.className+=' is-away';bar.setAttribute('data-done','1');}
+    try{done.focus();}catch(e){}
+  }
+
+  var tracked=false,sending=false;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(sending){return;}
+    var v=read();
+    if(!v){return;}
+
+    var emailOn=ACCESS_KEY.indexOf('REPLACE')!==0;
+    if(!emailOn&&!PORTAL_LEAD_URL){showError(FAIL);return;}
+
+    var lead={
+      name:v.name,company:'',email:v.email,phone:v.phone,
+      city:v.address,division:DIVISION,urgency:v.urgency,
+      notes:'Preferred: '+v.dayLabel+' '+v.window
+        +' | Issue: '+(v.issue||'Not specified')
+        +' | Address: '+v.address
+        +' | Notes: '+(v.notes||'none'),
+      botcheck:v.botcheck
+    };
+
+    sending=true;btn.disabled=true;btn.textContent='Sending…';
+
+    // Both go out together. The request counts as received as soon as EITHER
+    // one lands, and it only fails when both have failed.
+    var settled=false,left=2;
+    function done(ok){
+      if(settled){return;}
+      if(!ok){left-=1;if(left>0){return;}}
+      settled=true;sending=false;
+      if(!ok){btn.disabled=false;btn.textContent='Request this visit';showError(FAIL);return;}
+      if(!tracked){
+        tracked=true;
+        track('generate_lead',{lead_type:'irrigation_visit',division:DIVISION,preferred_window:v.window,value:1,currency:'USD'});
+      }
+      succeed(v);
+    }
+    (emailOn?sendEmail(v):Promise.resolve(false)).then(done,function(){done(false);});
+    sendToPortal(lead).then(done,function(){done(false);});
+  });
+
+  // Sticky bar: step aside while the form itself is on screen.
+  if(bar&&typeof IntersectionObserver==='function'){
+    new IntersectionObserver(function(entries){
+      if(bar.getAttribute('data-done')){return;}
+      var on=entries[0].isIntersecting;
+      bar.className='iv-bar'+(on?' is-away':'');
+    },{threshold:0.08}).observe(wrap);
+  }
+})();
+</script>
+<script src="analytics.js?v=1" defer></script>
+</body>
+</html>
