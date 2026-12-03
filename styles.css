@@ -170,6 +170,20 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--otton
   .drawer a:hover,.drawer a:active{color:var(--oliva);background:var(--oliva-soft)}
   .drawer a:focus-visible{outline:2px solid var(--oliva);outline-offset:-3px}
   .drawer .d-mail{text-transform:none;letter-spacing:.04em;font-size:.95rem;color:var(--mare);padding-top:16px}
+
+  /* collapsible groups: the menu is too long to show every sub-item at once */
+  .drawer details.d-acc{border-bottom:1px solid var(--line-soft)}
+  .drawer details.d-acc>summary{font-family:var(--util);font-weight:400;font-size:.78rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink-2);min-height:48px;display:flex;align-items:center;
+    justify-content:space-between;gap:14px;cursor:pointer;list-style:none;
+    padding:12px max(22px,env(safe-area-inset-right,0px)) 12px max(22px,env(safe-area-inset-left,0px))}
+  .drawer details.d-acc>summary::-webkit-details-marker{display:none}
+  .drawer details.d-acc>summary::after{content:"+";font-family:var(--util);font-weight:300;font-size:1.15rem;
+    letter-spacing:0;line-height:1;color:var(--ottone);flex:0 0 auto}
+  .drawer details.d-acc[open]>summary::after{content:"\2013"}
+  .drawer details.d-acc>summary:hover,.drawer details.d-acc>summary:active{color:var(--oliva);background:var(--oliva-soft)}
+  .drawer details.d-acc>summary:focus-visible{outline:2px solid var(--oliva);outline-offset:-3px}
+  .drawer details.d-acc>a:last-child{border-bottom:0}
 }
 
 /* page hero */
