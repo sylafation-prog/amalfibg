@@ -153,7 +153,11 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--otton
   /* positioned against the sticky header, so it drops from under it, full-bleed */
   .drawer{position:absolute;left:0;right:0;top:100%;z-index:70;
     background:var(--stone);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    flex-direction:column;padding-bottom:10px;box-shadow:0 24px 48px -12px var(--shadow-deep);
+    flex-direction:column;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));box-shadow:0 24px 48px -12px var(--shadow-deep);
+    /* the menu is taller than a phone screen: bound it to the space under the header and let it scroll itself */
+    max-height:calc(100vh - 82px - env(safe-area-inset-top,0px));
+    max-height:calc(100svh - 82px - env(safe-area-inset-top,0px));
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     background-image:linear-gradient(90deg,transparent,var(--tile) 20%,var(--tile) 80%,transparent);
     background-repeat:no-repeat;background-size:100% 1px;background-position:top center}
   .navtoggle:checked ~ .drawer{display:flex;animation:drop .22s ease-out}
