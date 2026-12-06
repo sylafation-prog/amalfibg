@@ -20,7 +20,7 @@ VEHICLE WRAP
     - Keep the full quiet zone. Nothing — no type, no rule, no graphic — inside
       the blank border built into the file.
     - Matte or satin laminate. Gloss throws glare and kills the scan.
-    - Do not recolour, rotate, stretch, round the corners, or drop a logo in
+    - Do not recolor, rotate, stretch, round the corners, or drop a logo in
       the middle.
 
   CONTRAST
