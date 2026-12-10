@@ -367,6 +367,9 @@
 
 <script>
 (function(){
+  // Bot timer: a submit inside 3 seconds of page load is a bot. It gets the
+  // normal "Received" message, but nothing is sent and no lead is tracked.
+  var BORN=Date.now();
   // ── Portal leads. Every inquiry is ALSO posted to the Amalfi portal, where the
   //    office works it as a lead. This is the portal's public "lead-intake"
   //    function. Leave it empty ('') to switch the portal copy off; the email
@@ -452,6 +455,13 @@
     fd.forEach(function(v,k){data[k]=String(v).slice(0,2000);});
 
     if(!data.name||!data.email){show('Please add your name and email so we may reach you.');return;}
+    if(Date.now()-BORN<3000){
+      form.reset();
+      show(data.urgency&&data.urgency.indexOf('Urgent')===0
+        ? 'Received, and marked urgent. We will come back to you as quickly as we can.'
+        : 'Received. Someone will be in touch the same business day.');
+      return;
+    }
 
     var emailOn=ACCESS_KEY.indexOf('REPLACE')!==0;
     if(!emailOn&&!PORTAL_LEAD_URL){

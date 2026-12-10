@@ -101,6 +101,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
   .iv-bar.is-away{transform:translateY(110%);opacity:0;pointer-events:none}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 }
+.iv-hint{margin:6px 0 0;font-family:var(--util);font-weight:300;font-size:.8rem;line-height:1.4;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -276,7 +277,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
               <option>Something else</option>
             </select>
           </div>
-          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true"></div>
+          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="iv-email-hint" required aria-required="true"><p class="iv-hint" id="iv-email-hint">For your photo report and written quote.</p></div>
           <div class="f-full"><label for="iv-notes">Notes <span class="opt">optional</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
           <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it at the walk-through.</small></span></label></div>
           <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
@@ -809,12 +810,16 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     try{done.focus();}catch(e){}
   }
 
+  // Bot timer: a submit inside 3 seconds of page load is a bot. It gets the
+  // normal success screen, but nothing is sent and no lead is tracked.
+  var BORN=Date.now();
   var tracked=false,sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(sending){return;}
     var v=read();
     if(!v){return;}
+    if(Date.now()-BORN<3000){succeed(v);return;}
 
     var emailOn=ACCESS_KEY.indexOf('REPLACE')!==0;
     if(!emailOn&&!PORTAL_LEAD_URL){showError(FAIL);return;}
