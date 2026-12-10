@@ -77,6 +77,18 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 @media (max-width:980px){.fixes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.fixes li{padding:18px 16px}.fixes strong{font-size:1rem}.fixes span{font-size:.84rem}}
 
+/* care plan opt-in */
+.iv-check{display:flex;align-items:flex-start;gap:12px;margin:2px 0 0;cursor:pointer;
+  font-family:var(--util);font-weight:300;font-size:.92rem;letter-spacing:.01em;text-transform:none;color:var(--ink-2);line-height:1.45}
+.iv-check input{flex:0 0 auto;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--oliva);cursor:pointer}
+.iv-check small{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+
+/* seasonal care plan */
+#care-plan{scroll-margin-top:84px}
+.cp-list li{display:flex;gap:12px;border-bottom:1px solid var(--line-soft)}
+.cp-list li:last-child{border-bottom:0}
+.cp-list li::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-top:.62em;background:var(--oliva);transform:rotate(45deg)}
+
 /* sticky booking bar, phones only */
 .iv-bar{display:none}
 @media (max-width:760px){
@@ -266,6 +278,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           </div>
           <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true"></div>
           <div class="f-full"><label for="iv-notes">Notes <span class="opt">optional</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
+          <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it at the walk-through.</small></span></label></div>
           <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
           <p class="f-full iv-error" id="iv-error" role="alert" hidden></p>
           <div class="f-full">
@@ -314,7 +327,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <li><strong>Leaks and soggy patches</strong><span>Found at the line, not guessed at from the surface.</span></li>
         <li><strong>Valves and solenoids</strong><span>Stuck open, stuck shut, or weeping between cycles.</span></li>
         <li><strong>Pumps cycling or losing prime</strong><span>Short-cycling, air in the suction line, pressure that drops away.</span></li>
-        <li><strong>Controllers and rain sensors</strong><span>Reprogramd, tested and left with a schedule that makes sense.</span></li>
+        <li><strong>Controllers and rain sensors</strong><span>Reprogrammed, tested and left with a schedule that makes sense.</span></li>
         <li><strong>Coverage gaps and brown spots</strong><span>Nozzles, pressure and run times matched to the planting.</span></li>
         <li><strong>Salt-air corrosion</strong><span>Fittings, wire splices and pump hardware on waterfront systems.</span></li>
       </ul>
@@ -375,6 +388,32 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     </div>
   </section>
 
+  <section class="sec" id="care-plan">
+    <div class="rail">
+      <div class="two even" style="margin-top:0">
+        <div>
+          <p class="label">Seasonal care plan</p>
+          <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">Irrigation care, four times a year</h2>
+          <p style="margin-top:18px;color:var(--ink-2)">A repair puts the system right. A visit each season keeps it that way. For waterfront homes, we come back once a season, on a date set in advance, and catch what salt, sand and a changing schedule do to a system before it shows on the lawn or the glass.</p>
+          <p style="margin-top:14px;color:var(--ink-2)">Repairs between visits get priority scheduling. The plan is set up after your complimentary walk-through, once we have seen the system.</p>
+          <p style="margin-top:22px"><a class="btn btn-ghost" href="#book">Book the walk-through</a></p>
+        </div>
+        <aside class="panel">
+          <h3>Each visit</h3>
+          <ul class="cp-list">
+            <li>Every zone run and watched, start to finish</li>
+            <li>Heads cleaned, levelled and aimed off the house</li>
+            <li>Valves and wiring checked</li>
+            <li>Rain sensor tested</li>
+            <li>Controller reset for the season, dry or rainy, to your local watering days</li>
+            <li>Anything wearing out flagged early, before it fails</li>
+            <li>A photo report in your portal after the visit</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="rail narrow">
       <div class="center">
@@ -390,6 +429,9 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         </details>
         <details><summary>Do you install new systems?</summary>
           <p>Yes. Full installations and redesigns, as well as repairs. Choose &ldquo;New installation or redesign&rdquo; when you book and we will walk the property with that in mind.</p>
+        </details>
+        <details><summary>Do you offer ongoing maintenance?</summary>
+          <p>Yes. A <a href="#care-plan">seasonal care plan</a>: a scheduled visit four times a year, with a photo report after each one and priority on repairs in between. We set it up after the complimentary walk-through.</p>
         </details>
         <details><summary>Which areas do you cover?</summary>
           <p>Irrigation visits are booked in Broward: Fort Lauderdale east of US-1, including Rio Vista, Las Olas Isles, Harbor Beach, Victoria Park, Coral Ridge and Bay Colony; Lauderdale-by-the-Sea, Sea Ranch Lakes, Lighthouse Point and Hillsboro Beach. Our estate programs run from <a href="jupiter">Jupiter</a> to <a href="miami">Miami</a>.</p>
@@ -598,6 +640,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       +'Phone: '+d.phone+'\n'
       +(d.email?'Email: '+d.email+'\n':'')
       +(d.notes?'Notes: '+d.notes+'\n':'')
+      +(d.carePlan?'Care plan: interested\n':'')
       +'Booked on amalfibg.com/irrigation-service';
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       +'&text='+encodeURIComponent('Irrigation visit — '+d.name)
@@ -648,6 +691,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     fd.append('preferred_window',v.window);
     fd.append('urgency',v.urgency);
     if(v.notes){fd.append('notes',v.notes);}
+    if(v.carePlan){fd.append('care_plan','Interested in a seasonal care plan');}
     fd.append('add_to_calendar',calendarLink(v));
     fd.append('page',String(location.href).slice(0,500));
     for(k in utm){if(Object.prototype.hasOwnProperty.call(utm,k)){fd.append(k,utm[k]);}}
@@ -699,7 +743,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       window:winEl?winEl.value:'',
       name:val('name'),phone:val('phone'),email:val('email'),
       address:val('address'),issue:val('issue'),notes:val('notes'),
-      botcheck:form.elements.botcheck&&form.elements.botcheck.checked?'on':''
+      botcheck:form.elements.botcheck&&form.elements.botcheck.checked?'on':'',
+      carePlan:!!(form.elements.care_plan&&form.elements.care_plan.checked)
     };
     var problems=[];
     function flag(el,focusEl,msg){el.setAttribute('aria-invalid','true');problems.push({focus:focusEl||el,msg:msg});}
@@ -753,7 +798,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       notes:'Preferred: '+v.dayLabel+' '+v.window
         +' | Issue: '+(v.issue||'Not specified')
         +' | Address: '+v.address
-        +' | Notes: '+(v.notes||'none'),
+        +' | Notes: '+(v.notes||'none')
+        +(v.carePlan?' | Care plan: interested':''),
       botcheck:v.botcheck
     };
 
@@ -769,7 +815,9 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       if(!ok){btn.disabled=false;btn.textContent='Request this visit';showError(FAIL);return;}
       if(!tracked){
         tracked=true;
-        track('generate_lead',{lead_type:'irrigation_visit',division:DIVISION,preferred_window:v.window,value:1,currency:'USD'});
+        var gl={lead_type:'irrigation_visit',division:DIVISION,preferred_window:v.window,value:1,currency:'USD'};
+        if(v.carePlan){gl.care_plan=true;}
+        track('generate_lead',gl);
       }
       succeed(v);
     }
