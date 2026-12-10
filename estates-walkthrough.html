@@ -110,6 +110,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 .rq-for[hidden]{display:none}
 @media (max-width:640px){.rq-for{grid-template-columns:1fr}}
 .chip-wide-sm{grid-column:span 2}
+.iv-hint{margin:6px 0 0;font-family:var(--util);font-weight:300;font-size:.8rem;line-height:1.4;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -267,7 +268,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
           <div><label for="iv-name">Name</label><input id="iv-name" name="name" autocomplete="name" maxlength="120" required aria-required="true"></div>
           <div><label for="iv-phone">Mobile phone</label><input id="iv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required aria-required="true"></div>
-          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-required="true"></div>
+          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="iv-email-hint" required aria-required="true"><p class="iv-hint" id="iv-email-hint">For your written care plan.</p></div>
           <div><label for="iv-address">Property address</label><input id="iv-address" name="address" autocomplete="street-address" maxlength="200" required aria-required="true"></div>
           <div>
             <label for="iv-residence">The house is <span class="opt">optional</span></label>
@@ -822,12 +823,16 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     try{done.focus();}catch(e){}
   }
 
+  // Bot timer: a submit inside 3 seconds of page load is a bot. It gets the
+  // normal success screen, but nothing is sent and no lead is tracked.
+  var BORN=Date.now();
   var tracked=false,sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(sending){return;}
     var v=read();
     if(!v){return;}
+    if(Date.now()-BORN<3000){succeed(v);return;}
 
     var emailOn=ACCESS_KEY.indexOf('REPLACE')!==0;
     if(!emailOn&&!PORTAL_LEAD_URL){showError(FAIL);return;}
