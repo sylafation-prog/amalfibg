@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css?v=17">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 <style>
 /* Page-only styles for the ad landing page. Everything else is styles.css. */
 html{scroll-behavior:smooth}
@@ -43,11 +44,70 @@ label{font-size:.72rem;letter-spacing:.16em}
 .lp-head .tel:hover{color:var(--oliva)}
 @media (max-width:520px){.lp-head .hcta .btn{display:none}.lp-head .brand b{font-size:1.12rem}}
 
-.lp-hero{padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(22px,3vw,36px)}
+.lp-hero{padding-top:clamp(26px,4.4vw,56px);padding-bottom:clamp(22px,3vw,40px);text-align:center}
 .lp-hero h1{max-width:17ch}
 .lp-hero .lede{color:var(--ink);margin-top:22px}
 .lp-hero .lede strong{font-weight:500}
 .lp-hero .actions{margin-top:28px}
+/* hero photo: under the buttons on phones, beside the copy on wide screens */
+.lp-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.lp-hero-img{margin:0;position:relative;isolation:isolate}
+.lp-hero-img img{display:block;width:100%;height:auto;aspect-ratio:1600/938;object-fit:cover;background:var(--stone-deep);
+  border:1px solid var(--line-soft);box-shadow:0 2px 4px var(--shadow),0 30px 60px -34px var(--shadow-deep)}
+.lp-hero-img::after{content:"";position:absolute;left:-10px;bottom:-10px;width:42%;height:42%;z-index:-1;
+  border-left:1px solid var(--ottone);border-bottom:1px solid var(--ottone);opacity:.55}
+/* Phones: copy, then the proof strip, then the photo, so the offer and the
+   proof stay on the first screen. The hero box steps aside (display:contents)
+   so its copy and photo can be ordered around the strip. */
+@media (max-width:899px){
+  .lp-top{display:flex;flex-direction:column}
+  .lp-top .lp-hero,.lp-top .lp-hero-grid{display:contents}
+  .lp-hero-copy{order:1;text-align:center;padding:clamp(22px,4.4vw,40px) max(22px,env(safe-area-inset-right,0px)) 24px max(22px,env(safe-area-inset-left,0px))}
+  .lp-top .proof{order:2}
+  .lp-hero-img{order:3;margin:22px max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px))}
+  .lp-hero-img img{aspect-ratio:16/8.4;object-position:50% 62%}
+  .lp-hero-img::after{display:none}
+}
+@media (min-width:900px){
+  .lp-hero{text-align:left}
+  .lp-hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,4vw,56px);align-items:center}
+  .lp-hero .actions{gap:12px}
+  .lp-hero .actions .btn{padding-inline:22px}
+  .lp-hero h1{margin-inline:0;font-size:clamp(2.3rem,4.4vw,3.4rem)}
+  .lp-hero .lede{margin-inline:0;font-size:1.18rem}
+  .lp-hero .actions{justify-content:flex-start}
+}
+
+/* estate photo band */
+.lp-estate{position:relative;overflow:hidden;min-height:clamp(340px,46vw,560px);display:flex;align-items:flex-end;
+  background:#2E4232;color:#FBF8F1;isolation:isolate}
+.lp-estate img{color:transparent;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2}
+.lp-estate::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(20,24,18,0) 30%,rgba(20,24,18,.38) 58%,rgba(20,24,18,.78) 100%)}
+.lp-estate .rail{width:100%;padding-block:clamp(30px,5vw,60px)}
+.lp-estate .label{color:#E8D9B5}
+.lp-estate-line{margin-top:14px;max-width:24ch;font-family:var(--display);font-weight:400;
+  font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.2;letter-spacing:.01em;text-wrap:balance;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.lp-estate-line span{display:block;margin-top:10px;font-family:var(--util);font-size:clamp(1.02rem,1.6vw,1.16rem);font-weight:300;
+  line-height:1.5;letter-spacing:.02em;color:#EDE6D8;max-width:44ch}
+.lp-credit{position:absolute;right:12px;bottom:8px;margin:0;font-family:var(--util);font-size:.68rem;letter-spacing:.04em;color:rgba(251,248,241,.62)}
+.lp-credit a{color:inherit;text-decoration:none}
+
+/* inline icons */
+.ico{flex:0 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:50%;background:var(--oliva-soft);color:var(--oliva)}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.panel .steps li::before{display:none}
+.panel .steps .ico,.lp-points .ico{display:inline-flex;margin-top:0}
+
+/* own crew, own van */
+.lp-crew{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
+.lp-crew figure.shot img{aspect-ratio:1600/792;object-fit:cover}
+.lp-points{display:grid;gap:18px;margin-top:24px}
+.lp-points li{display:flex;gap:16px;align-items:flex-start}
+.lp-points strong{display:block;font-family:var(--display);font-weight:400;font-size:1.12rem;letter-spacing:.015em}
+.lp-points span{display:block;margin-top:2px;color:var(--ink-2);font-size:1.02rem}
+@media (max-width:880px){.lp-crew{grid-template-columns:minmax(0,1fr)}.lp-crew figure{order:-1}}
 .iv-towns{max-width:60ch;margin:24px auto 0;text-align:center;text-wrap:balance}
 
 /* proof strip */
@@ -62,7 +122,8 @@ label{font-size:.72rem;letter-spacing:.16em}
   .proof li:nth-child(-n+2){border-top:0}
   .proof li:last-child{grid-column:1 / -1}
 }
-@media (max-width:420px){.proof{grid-template-columns:1fr}.proof li:nth-child(2){border-top:1px solid var(--line-soft)}}
+@media (max-width:359px){.proof{grid-template-columns:1fr}.proof li:nth-child(2){border-top:1px solid var(--line-soft)}}
+@media (max-width:520px){.proof li{font-size:.94rem;padding:11px 12px}}
 
 .iv-set{border:0;margin:0;padding:0;min-width:0}
 .iv-set legend,label .opt{font-family:var(--util);font-weight:400;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -194,13 +255,24 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
 <main>
 
-  <section class="rail hero center lp-hero">
-    <p class="label">Sprinkler &amp; irrigation repair &middot; Broward County</p>
-    <h1 id="lp-h1" style="margin-top:18px">Sprinkler repair across Broward</h1>
-    <p class="lede"><strong>Your first visit is a free full-system check.</strong> A manager and a technician walk the whole system with you, test every zone and give you a dated photo report and a written quote. You only pay if you approve the work.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#book">Book your free system check</a>
-      <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
+  <div class="lp-top">
+  <section class="rail hero lp-hero">
+    <div class="lp-hero-grid">
+      <div class="lp-hero-copy">
+        <p class="label">Sprinkler &amp; irrigation repair &middot; Broward County</p>
+        <h1 id="lp-h1" style="margin-top:18px">Sprinkler repair across Broward</h1>
+        <p class="lede"><strong>Your first visit is a free full-system check.</strong> A manager and a technician walk the whole system with you, test every zone and give you a dated photo report and a written quote. You only pay if you approve the work.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#book">Book your free system check</a>
+          <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
+        </div>
+      </div>
+      <figure class="lp-hero-img">
+        <picture>
+          <source srcset="img/field/van-estate-drive-800.webp 800w, img/field/van-estate-drive-1600.webp 1600w" sizes="(max-width:899px) 92vw, 540px" type="image/webp">
+          <img src="img/field/van-estate-drive-800.jpg" srcset="img/field/van-estate-drive-800.jpg 800w, img/field/van-estate-drive-1600.jpg 1600w" sizes="(max-width:899px) 92vw, 540px" width="1600" height="938" loading="eager" fetchpriority="high" decoding="async" alt="The Amalfi Group estate care van">
+        </picture>
+      </figure>
     </div>
   </section>
 
@@ -211,6 +283,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     <li>Parts on the van</li>
     <li>Fully insured</li>
   </ul>
+  </div>
 
   <section class="sec" id="book" style="padding-top:clamp(26px,3.4vw,44px)">
     <div class="rail two" style="margin-top:0">
@@ -273,10 +346,10 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <div class="panel">
           <h3>How your first visit works</h3>
           <ol class="steps" style="margin-top:6px">
-            <li><div><strong>We arrive in the window</strong><span>You pick the day and the time of day. We text a two-hour arrival window, and text again when we are on the way.</span></div></li>
-            <li><div><strong>Two of us test every zone, free</strong><span>A manager and a technician walk the system with you. Each zone is run and watched, and the heads, valves, controller and rain sensor are checked.</span></div></li>
-            <li><div><strong>A photo report and a written quote</strong><span>Dated photographs of what was found, with a quote in writing. Nothing is repaired, and nothing is owed, until you approve it.</span></div></li>
-            <li><div><strong>Repairs, usually the same visit</strong><span>Common parts are on the van. Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness.</span></div></li>
+            <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><strong>We arrive in the window</strong><span>You pick the day and the time of day. We text a two-hour arrival window, and text again when we are on the way.</span></div></li>
+            <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5s-6 6.6-6 10.6a6 6 0 0 0 12 0c0-4-6-10.6-6-10.6z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.6"/></svg></span><div><strong>Two of us test every zone, free</strong><span>A manager and a technician walk the system with you. Each zone is run and watched, and the heads, valves, controller and rain sensor are checked.</span></div></li>
+            <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg></span><div><strong>A photo report and a written quote</strong><span>Dated photographs of what was found, with a quote in writing. Nothing is repaired, and nothing is owed, until you approve it.</span></div></li>
+            <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.6 5.2a4 4 0 0 0-5 5.1L4.5 15.4a1.9 1.9 0 0 0 2.7 2.7l5.1-5.1a4 4 0 0 0 5.1-5l-2.4 2.4-2.2-.6-.6-2.2z"/></svg></span><div><strong>Repairs, usually the same visit</strong><span>Common parts are on the van. Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness.</span></div></li>
           </ol>
         </div>
 
@@ -292,6 +365,15 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         </div>
       </aside>
     </div>
+  </section>
+
+  <section class="lp-estate" aria-labelledby="lp-estate-line">
+    <img src="https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" srcset="https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w, https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=1600&amp;q=75 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="A Mediterranean-style waterfront house framed by palms and landscaped gardens.">
+    <div class="rail">
+      <p class="label">Estate irrigation</p>
+      <p class="lp-estate-line" id="lp-estate-line">Landscaping like this lives or dies by the irrigation.<span>We keep every zone doing its job, season after season.</span></p>
+    </div>
+    <p class="lp-credit">Photo: Claudia Altamimi / <a href="https://unsplash.com/?utm_source=amalfibg&amp;utm_medium=referral" rel="noopener nofollow" target="_blank">Unsplash</a></p>
   </section>
 
   <section class="sec band">
@@ -354,7 +436,30 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     </div>
   </section>
 
-  <section class="sec" id="installs">
+  <section class="sec">
+    <div class="rail lp-crew">
+      <div>
+        <p class="label">Who comes to the house</p>
+        <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">Our own crew, in our own van</h2>
+        <p style="margin-top:18px;color:var(--ink-2)">The system check and the care visits are made by the Amalfi crew, in the Amalfi Estate Care van. You see the same people from one visit to the next, and they start from the last photo report, not from scratch.</p>
+        <ul class="lp-points">
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16.5V7.5h11v9"/><path d="M14 10h3.6l3.4 3.4v3.1h-2"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/><path d="M9 17h6"/></svg></span><div><strong>Parts on the van</strong><span>Common heads, nozzles, valves and fittings come with us, so approved repairs are usually done on the same visit.</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.4c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span><div><strong>Careful on the property</strong><span>We work around beds, lawns and hardscape with care, and the photo report shows what was done. Amalfi is fully insured.</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="1"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8.5 14.5l2 2 4-4"/></svg></span><div><strong>A plan, if you want one</strong><span>Many owners keep us on a seasonal or quarterly irrigation check plan, on dates set in advance.</span></div></li>
+        </ul>
+        <p style="margin-top:26px"><a class="btn btn-primary" href="#book">Book your free system check</a></p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source srcset="img/field/van-approach-800.webp 800w, img/field/van-approach-1600.webp 1600w" sizes="(max-width:880px) 92vw, 580px" type="image/webp">
+          <img src="img/field/van-approach-800.jpg" srcset="img/field/van-approach-800.jpg 800w, img/field/van-approach-1600.jpg 1600w" sizes="(max-width:880px) 92vw, 580px" width="1600" height="792" loading="lazy" decoding="async" alt="The Amalfi Group Estate Care van on a residential street lined with palms and planted beds.">
+        </picture>
+        <figcaption>The Amalfi Estate Care van.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="installs" style="padding-top:clamp(20px,3vw,40px)">
     <div class="rail">
       <div class="two even" style="margin-top:0">
         <div>
