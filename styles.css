@@ -653,7 +653,8 @@ figure.shot figcaption{margin-top:14px;font-family:var(--util);font-size:.82rem;
   padding:12px 13px;min-height:48px}
 .minilead textarea{min-height:74px;resize:vertical;line-height:1.5}
 .minilead input:focus,.minilead textarea:focus{outline:2px solid var(--oliva);outline-offset:1px;border-color:var(--oliva)}
-.minilead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.minilead .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .minilead .row{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .minilead .or{font-family:var(--util);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .minilead .or a{color:var(--oliva);text-decoration:none;white-space:nowrap}
@@ -667,3 +668,26 @@ figure.shot figcaption{margin-top:14px;font-family:var(--util);font-size:.82rem;
   .minilead .rail{padding-block:38px}
   .minilead h2{font-size:1.45rem}
 }
+
+/* ---- texting us ---------------------------------------------------------
+   An sms: link does nothing useful on a desktop, so every text affordance is
+   mobile-only. The sticky bar goes to three columns and the last button
+   shortens its label where the room runs out.                             */
+@media (max-width:760px){
+  .callbar{grid-template-columns:1fr 1fr 1.5fr}
+  .callbar .lbl-sm{display:none}
+}
+@media (max-width:479px){
+  .callbar{gap:8px}
+  .callbar .btn{padding-inline:8px;font-size:.72rem;letter-spacing:.08em}
+  .callbar .lbl-lg{display:none}
+  .callbar .lbl-sm{display:inline}
+}
+.ml-text{display:none}
+@media (max-width:760px){.ml-text{display:inline}}
+.f-text{display:none}
+@media (max-width:760px){.f-text{display:list-item}}
+
+/* Between 1221px and 1420px the whole main nav is on screen and there is no
+   room left for the number; it would push the Inquire button off the page. */
+@media (min-width:1221px) and (max-width:1420px){.hphone{display:none}}
