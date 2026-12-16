@@ -92,10 +92,22 @@
     if (!a || !a.getAttribute) { return; }
     var href = a.getAttribute('href') || '';
 
+    /* Which affordance produced the click, so the sticky bar, the header and
+       the footer can be told apart in the report. */
+    function placement(el) {
+      if (el.closest('.callbar') || el.closest('.iv-bar')) { return 'sticky_bar'; }
+      if (el.closest('header')) { return 'header'; }
+      if (el.closest('footer')) { return 'footer'; }
+      if (el.closest('.minilead')) { return 'short_form'; }
+      return 'body';
+    }
+
     if (href.indexOf('mailto:') === 0) {
-      track('email_click', { link_url: href.slice(7) });
+      track('email_click', { link_url: href.slice(7), placement: placement(a) });
     } else if (href.indexOf('tel:') === 0) {
-      track('call_click', { link_url: href.slice(4) });
+      track('call_click', { link_url: href.slice(4), placement: placement(a) });
+    } else if (href.indexOf('sms:') === 0) {
+      track('text_click', { link_url: href.slice(4), placement: placement(a) });
     } else if (a.hostname && a.hostname !== window.location.hostname) {
       track('outbound_click', { link_domain: a.hostname });
     }

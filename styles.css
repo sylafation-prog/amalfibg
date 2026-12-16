@@ -634,3 +634,36 @@ figure.shot figcaption{margin-top:14px;font-family:var(--util);font-size:.82rem;
 @media (max-width:1220px){
   .drawer .d-tel{text-transform:none;letter-spacing:.04em;font-size:1.05rem;color:var(--oliva);padding-top:18px}
 }
+
+/* ---- the short form at the foot of a page -------------------------------
+   Three fields. The long form on /contact is the right ask from someone who
+   came to inquire; it is the wrong first ask from someone who has just read
+   about caulking. Name, a number, and a line about the property.          */
+.minilead{border-top:1px solid var(--line);background:var(--stone-deep)}
+.minilead .rail{padding-block:46px}
+.minilead .label{color:var(--muted)}
+.minilead h2{margin-top:10px;font-size:1.7rem}
+.minilead .lede{margin-top:12px;max-width:52ch}
+.minilead form{margin-top:26px;display:grid;gap:14px;grid-template-columns:1fr 1fr;max-width:640px}
+.minilead .wide{grid-column:1/-1}
+.minilead label{display:block;font-family:var(--util);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.minilead input,.minilead textarea{width:100%;box-sizing:border-box;font-family:var(--body);font-size:1rem;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;
+  padding:12px 13px;min-height:48px}
+.minilead textarea{min-height:74px;resize:vertical;line-height:1.5}
+.minilead input:focus,.minilead textarea:focus{outline:2px solid var(--oliva);outline-offset:1px;border-color:var(--oliva)}
+.minilead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.minilead .row{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.minilead .or{font-family:var(--util);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.minilead .or a{color:var(--oliva);text-decoration:none;white-space:nowrap}
+.minilead .or a:hover{text-decoration:underline}
+.minilead .note{grid-column:1/-1;font-family:var(--util);font-size:.78rem;color:var(--muted);margin:0}
+.minilead .done{margin-top:26px;max-width:52ch;border-left:2px solid var(--oliva);padding-left:18px}
+.minilead .done h3{font-size:1.25rem}
+.minilead .done p{margin-top:8px;color:var(--ink-2)}
+@media (max-width:620px){
+  .minilead form{grid-template-columns:1fr}
+  .minilead .rail{padding-block:38px}
+  .minilead h2{font-size:1.45rem}
+}

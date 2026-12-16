@@ -391,6 +391,37 @@
       </div>
     </div>
   </section>
+<section class="sec minilead">
+  <div class="rail">
+    <p class="label">Start here</p>
+    <h2>Tell us about the property</h2>
+    <p class="lede">Your name, a number, and a line about what needs attention. Someone answers the same business day.</p>
+    <form class="ml-form" novalidate>
+      <div>
+        <label for="ml-name">Name</label>
+        <input id="ml-name" name="name" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="ml-phone">Phone</label>
+        <input id="ml-phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+      <div class="wide">
+        <label for="ml-notes">What needs attention</label>
+        <textarea id="ml-notes" name="notes" rows="2" placeholder="Stucco cracking on the north elevation of a 1998 waterfront house in Delray."></textarea>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="ml-hp">Leave this empty</label>
+        <input id="ml-hp" name="hp_extra" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
+      <div class="row">
+        <button class="btn btn-primary" type="submit">Request a call back</button>
+        <span class="or">or call <a href="tel:+17544322225">(754) 432-2225</a></span>
+      </div>
+      <p class="note ml-result" role="status" hidden></p>
+    </form>
+  </div>
+</section>
 </main>
 <div class="callbar">
   <a class="btn btn-ghost" href="tel:+17544322225" aria-label="Call Amalfi Group at (754) 432-2225">Call</a>
@@ -741,5 +772,6 @@
 }
 </script>
 <script src="analytics.js?v=1" defer></script>
+<script src="lead-inline.js" defer></script>
 </body>
 </html>
