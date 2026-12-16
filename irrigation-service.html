@@ -673,6 +673,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     }
     for(dt=new Date(base);out.length<10;dt=new Date(dt.getTime()+86400000)){
       if(dt.getUTCDay()===0){continue;}
+      // Closed on Christmas Day.
+      if(dt.getUTCMonth()===11&&dt.getUTCDate()===25){continue;}
       out.push({
         iso:dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate()),
         label:DOW[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()]
