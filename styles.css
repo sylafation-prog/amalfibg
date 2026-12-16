@@ -497,7 +497,9 @@ figure.gal figcaption,.gal:not(figure) > figure figcaption{padding-top:16px;disp
   .hcta .btn{padding:12px 18px}
   .brand b{font-size:1.2rem;letter-spacing:.14em}
 }
-@media (max-width:360px){.hcta .btn{display:none}}
+/* The Inquire button used to vanish below 360px, which left the narrowest
+   phones with no call to action in the header at all. Shrink it instead. */
+@media (max-width:360px){.hcta{gap:10px}.hcta .btn{padding:11px 12px;font-size:.68rem;letter-spacing:.1em}}
 
 /* ---- the absence year: annual dial on the home page ---------------------- */
 .annum-grid{display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:46px}
@@ -596,3 +598,39 @@ figure.shot figcaption{margin-top:14px;font-family:var(--util);font-size:.82rem;
 }
 #founder .shot{max-width:350px;justify-self:end}
 @media (max-width:880px){#founder .shot{justify-self:center}}
+
+/* ---- calling us: header number, drawer number, mobile sticky bar --------
+   A reader on a phone should never have to scroll to the footer to find the
+   number. The header carries it on desktop; under 760px a fixed bar at the
+   bottom carries Call and the next step. The bar is markup on the page
+   (.callbar), so pages that bring their own bar are untouched.            */
+.hphone{font-family:var(--util);font-weight:400;font-size:.73rem;letter-spacing:.1em;white-space:nowrap;
+  text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.hphone:hover{color:var(--oliva)}
+.hphone svg{width:13px;height:13px;flex:none}
+.hphone:focus-visible{outline:2px solid var(--oliva);outline-offset:3px}
+@media (max-width:860px){
+  .hphone .num{display:none}
+  .hphone{min-height:44px;min-width:44px;justify-content:center}
+  .hphone svg{width:17px;height:17px}
+}
+/* Under 420px the header has room for the brand, Inquire and the menu, and no
+   more. The sticky bar below carries Call at those widths, so drop the icon
+   rather than push the menu button off the screen. */
+@media (max-width:419px){.hphone{display:none}}
+
+.callbar{display:none}
+@media (max-width:760px){
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;
+    padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--stone) 96%,transparent);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line)}
+  .callbar .btn{padding-inline:12px;min-height:48px;font-size:.78rem}
+  .callbar .btn-ghost{background:var(--card)}
+  /* room under the page so the bar never sits over the last button or the footer */
+  body:has(.callbar){padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (max-width:1220px){
+  .drawer .d-tel{text-transform:none;letter-spacing:.04em;font-size:1.05rem;color:var(--oliva);padding-top:18px}
+}
