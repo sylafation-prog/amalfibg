@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Irrigation Service &amp; Sprinkler Repair | Amalfi Group</title>
-<meta name="description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems across Broward County, from the Fort Lauderdale waterfront to Weston and Parkland. Pick a day and a window, and we text to confirm the visit.">
+<title>Sprinkler Repair in Broward | Free System Check | Amalfi Group</title>
+<meta name="description" content="Sprinkler and irrigation repair across Broward County. Your first visit is free: a manager and a technician test every zone and give you a dated photo report and a written quote. You only pay if you approve the work.">
 <link rel="canonical" href="https://amalfibg.com/irrigation-service">
 <meta name="robots" content="noindex,follow">
-<meta property="og:title" content="Irrigation, put right — Amalfi Group">
-<meta property="og:description" content="Sprinkler repairs and re-tuning for residential and estate irrigation systems across Broward County, from the Fort Lauderdale waterfront to Weston and Parkland. Pick a day and a window, and we text to confirm the visit.">
+<meta property="og:title" content="Sprinkler Repair in Broward | Free System Check | Amalfi Group">
+<meta property="og:description" content="Sprinkler and irrigation repair across Broward County. Your first visit is free: a manager and a technician test every zone and give you a dated photo report and a written quote. You only pay if you approve the work.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amalfibg.com/irrigation-service">
 <meta property="og:site_name" content="Amalfi Group">
@@ -25,19 +25,55 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css?v=17">
 <style>
-/* Page-only styles for the booking form. Everything else is styles.css. */
+/* Page-only styles for the ad landing page. Everything else is styles.css. */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #book{scroll-margin-top:84px}
-.iv-towns{max-width:60ch;margin:26px auto 0;text-align:center;text-wrap:balance}
+
+/* Darker reading text on the plaster background, this page only. The dark
+   theme keeps its own values: its selectors in styles.css are more specific. */
+:root{--ink-2:#38322A;--muted:#5A5144}
+.small{font-size:1rem;font-weight:400}
+.label{font-size:.72rem}
+label{font-size:.72rem;letter-spacing:.16em}
+
+/* masthead: mark, telephone, one button. No menu on this page. */
+.lp-head .hwrap{gap:16px}
+.lp-head .tel{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:1rem}
+.lp-head .tel:hover{color:var(--oliva)}
+@media (max-width:520px){.lp-head .hcta .btn{display:none}.lp-head .brand b{font-size:1.12rem}}
+
+.lp-hero{padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(22px,3vw,36px)}
+.lp-hero h1{max-width:17ch}
+.lp-hero .lede{color:var(--ink);margin-top:22px}
+.lp-hero .lede strong{font-weight:500}
+.lp-hero .actions{margin-top:28px}
+.iv-towns{max-width:60ch;margin:24px auto 0;text-align:center;text-wrap:balance}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line);background:var(--card)}
+.proof li{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 12px;text-align:center;
+  font-family:var(--util);font-weight:400;font-size:.92rem;line-height:1.35;letter-spacing:.02em;color:var(--ink);border-left:1px solid var(--line-soft)}
+.proof li:first-child{border-left:0}
+.proof li::before{content:"";flex:0 0 auto;width:6px;height:6px;background:var(--oliva);transform:rotate(45deg)}
+@media (max-width:900px){
+  .proof{grid-template-columns:1fr 1fr}
+  .proof li{justify-content:flex-start;text-align:left;padding:12px 14px;border-left:0;border-top:1px solid var(--line-soft);font-size:1rem}
+  .proof li:nth-child(-n+2){border-top:0}
+  .proof li:last-child{grid-column:1 / -1}
+}
+@media (max-width:420px){.proof{grid-template-columns:1fr}.proof li:nth-child(2){border-top:1px solid var(--line-soft)}}
 
 .iv-set{border:0;margin:0;padding:0;min-width:0}
-.iv-set legend,label .opt{font-family:var(--util);font-weight:400;font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.iv-set legend,label .opt{font-family:var(--util);font-weight:400;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .iv-set legend{padding:0;margin-bottom:10px}
-label .opt{opacity:.75;margin-left:6px;letter-spacing:.14em}
+label .opt{margin-left:6px;letter-spacing:.04em;text-transform:none;font-size:.86rem}
 .iv-set[aria-invalid="true"] legend{color:var(--terra)}
 input[aria-invalid="true"]{border-color:var(--terra)}
 #visit textarea{min-height:64px}
+#visit input,#visit select,#visit textarea{font-size:1.1rem}
+/* honeypot: off screen for people, present for bots */
+.iv-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 
 .chips{display:grid;gap:8px}
 .chips-days{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -47,202 +83,140 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 .chip input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
 .chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:8px 6px;
   border:1px solid var(--line);background:var(--stone);color:var(--ink);text-align:center;
-  font-family:var(--util);font-weight:400;font-size:.84rem;letter-spacing:.03em;line-height:1.25;
+  font-family:var(--util);font-weight:400;font-size:.95rem;letter-spacing:.02em;line-height:1.25;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .chip span b{font-weight:400}
-.chip span i{font-style:normal;font-weight:300;font-size:.76rem;opacity:.8}
+.chip span i{font-style:normal;font-weight:400;font-size:.84rem;opacity:.85}
 .chip:hover span{border-color:var(--oliva)}
 .chip input:checked + span{background:var(--oliva);border-color:var(--oliva);color:var(--stone)}
 .chip input:focus-visible + span{outline:2px solid var(--oliva);outline-offset:2px}
-@media (max-width:520px){.chips-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.chips-days{grid-template-columns:repeat(3,minmax(0,1fr))}.chips-days .chip span{padding-inline:2px;font-size:.9rem;white-space:nowrap}}
 
-.iv-error{margin:0;padding:12px 14px;border:1px solid var(--terra);color:var(--terra);font-family:var(--util);font-size:.9rem;line-height:1.5}
+.iv-error{margin:0;padding:12px 14px;border:1px solid var(--terra);color:var(--terra);font-family:var(--util);font-size:1rem;line-height:1.5}
 .iv-done{text-align:center;padding-block:clamp(16px,3vw,34px)}
 .iv-done:focus{outline:none}
 .iv-done h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:6px}
 .iv-done p{margin-top:16px;color:var(--ink-2)}
+.iv-free{margin-top:12px;font-family:var(--util);font-weight:400;font-size:1rem;line-height:1.5;color:var(--ink);text-align:center}
 
 /* how-it-works inside the side panel */
 .panel .steps{gap:18px}
 .panel .steps li{padding:0;gap:16px}
-.panel .steps strong{font-size:1.08rem}
-.panel .steps span{font-size:.98rem;display:block;margin-top:2px}
+.panel .steps strong{font-size:1.12rem}
+.panel .steps span{font-size:1.02rem;display:block;margin-top:2px}
+
+/* the usual approach vs Amalfi */
+.vs{width:100%;border-collapse:collapse;margin-top:40px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 1px 2px var(--shadow),0 18px 36px -24px var(--shadow-deep)}
+.vs th,.vs td{padding:18px 20px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;font-size:1.08rem}
+.vs tr:last-child th,.vs tr:last-child td{border-bottom:0}
+.vs thead th{font-family:var(--util);font-weight:400;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.vs thead th.us{color:var(--oliva)}
+.vs tbody th{font-family:var(--display);font-weight:400;font-size:1.1rem;letter-spacing:.015em;text-transform:none;color:var(--ink);width:24%}
+.vs td{color:var(--muted)}
+.vs td.us{color:var(--ink);background:var(--oliva-soft);border-left:2px solid var(--oliva)}
+.vs .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:640px){
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}
+  .vs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .vs tbody th{width:auto;padding:16px 16px 4px;border-bottom:0}
+  .vs td{padding:6px 16px;border-bottom:0}
+  .vs td::before{content:attr(data-h);display:block;font-family:var(--util);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .vs td.us{margin:8px 16px 16px;padding:10px 14px}
+  .vs td.us::before{color:var(--oliva)}
+  .vs tr{border-bottom:1px solid var(--line-soft)}
+  .vs tr:last-child{border-bottom:0}
+}
+
+/* photo report */
+.lp-report{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.lp-report .phone{max-width:300px;margin-inline:auto}
+.lp-report figcaption{margin-top:14px;text-align:center}
+@media (max-width:880px){.lp-report{grid-template-columns:1fr}.lp-report .phone{max-width:260px}}
 
 /* what we fix */
 .fixes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px;
   box-shadow:0 1px 2px var(--shadow),0 18px 36px -24px var(--shadow-deep)}
 .fixes li{background:var(--card);padding:24px 22px;min-width:0}
-.fixes strong{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem;line-height:1.25;letter-spacing:.015em}
-.fixes span{display:block;margin-top:8px;font-family:var(--util);font-weight:300;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.fixes strong{display:block;font-family:var(--display);font-weight:400;font-size:1.12rem;line-height:1.25;letter-spacing:.015em}
+.fixes span{display:block;margin-top:8px;font-family:var(--util);font-weight:400;font-size:1rem;line-height:1.5;color:var(--ink-2)}
 @media (max-width:980px){.fixes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.fixes li{padding:18px 16px}.fixes strong{font-size:1rem}.fixes span{font-size:.84rem}}
+@media (max-width:600px){.fixes li{padding:18px 16px}}
+@media (max-width:420px){.fixes{grid-template-columns:1fr}}
 
 /* care plan opt-in */
 .iv-check{display:flex;align-items:flex-start;gap:12px;margin:2px 0 0;cursor:pointer;
-  font-family:var(--util);font-weight:300;font-size:.92rem;letter-spacing:.01em;text-transform:none;color:var(--ink-2);line-height:1.45}
-.iv-check input{flex:0 0 auto;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--oliva);cursor:pointer}
-.iv-check small{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+  font-family:var(--util);font-weight:400;font-size:1rem;letter-spacing:.01em;text-transform:none;color:var(--ink-2);line-height:1.45}
+.iv-check input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--oliva);cursor:pointer}
+.iv-check small{display:block;margin-top:2px;font-size:.9rem;color:var(--muted)}
 
 /* seasonal care plan */
-#care-plan{scroll-margin-top:84px}
+#care-plan,#installs{scroll-margin-top:84px}
 .cp-list li{display:flex;gap:12px;border-bottom:1px solid var(--line-soft)}
 .cp-list li:last-child{border-bottom:0}
 .cp-list li::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-top:.62em;background:var(--oliva);transform:rotate(45deg)}
 
-/* sticky booking bar, phones only */
+/* slim footer */
+.lp-foot{padding-block:34px 28px}
+.lp-foot .legal{margin-top:0;padding-top:0;border-top:0;font-size:.86rem;font-weight:400}
+.lp-foot .legal a{text-decoration:underline;text-underline-offset:3px}
+
+/* sticky call and book bar, phones only */
 .iv-bar{display:none}
 @media (max-width:760px){
-  .iv-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1.7fr 1fr;gap:10px;
+  .iv-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1.6fr;gap:10px;
     padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
     background:color-mix(in srgb,var(--stone) 96%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);
     transition:transform .22s ease,opacity .22s ease}
-  .iv-bar .btn{padding-inline:12px}
+  .iv-bar .btn{padding-inline:12px;min-height:48px;font-size:.78rem}
   .iv-bar .btn-ghost{background:var(--card)}
   .iv-bar.is-away{transform:translateY(110%);opacity:0;pointer-events:none}
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  /* room under the page so the bar never sits over the last button or the footer */
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .lede,.hero .lede{font-size:1.16rem}
 }
-.iv-hint{margin:6px 0 0;font-family:var(--util);font-weight:300;font-size:.8rem;line-height:1.4;color:var(--muted)}
 </style>
 </head>
 <body>
 
-<header class="site">
+<header class="site lp-head">
   <div class="rail hwrap">
-    <a class="brand" href="/">
+    <div class="brand">
       <svg class="mark" viewBox="0 0 100 124" aria-hidden="true"><path d="M16 114 V58 a34 34 0 0 1 68 0 V114 H76 V58 a26 26 0 0 0 -52 0 V114 Z" fill="currentColor"/><path d="M45 19 L55 19 L53.5 47 L46.5 47 Z" fill="currentColor"/><rect x="10" y="118" width="80" height="3.6" fill="currentColor"/></svg>
       <b>Amalfi <small>Group</small></b>
-    </a>
-    <nav class="main">
-      <div class="hasmenu">
-        <a href="estates">Estates</a>
-        <div class="menu m1">
-          <a href="estate-renovation">Estate renovation</a>
-          <a href="seawall-and-dock-care">Seawall &amp; dock care</a>
-          <a href="home-watch">Home watch</a>
-          <a href="glass-restoration">Glass restoration</a>
-          <a href="pool-and-water-features">Pool &amp; water features</a>
-          <a href="grounds-oversight">Grounds oversight</a>
-          <a href="irrigation">Irrigation</a>
-          <a href="holiday-lighting">Holiday lighting</a>
-          <a href="interior-systems">Interior systems</a>
-        </div>
-      </div>
-      <a href="mechanical">Mechanical</a>
-      <div class="hasmenu">
-        <a href="construction">Construction</a>
-        <div class="menu">
-          <a href="building-a-custom-home-south-florida">Building a custom home</a>
-          <a href="condo-renovation">Condominium renovation</a>
-          <a href="waterfront-estate-construction">Waterfront estates</a>
-          <a href="condominium-compliance-florida">Condominium compliance</a>
-          <a href="home-additions-and-second-storey">Additions &amp; second story</a>
-          <a href="broward-25-year-building-safety-inspection">Commercial recertification</a>
-          <a href="before-you-buy-the-land">Before you buy the land</a>
-          <a href="building-in-south-florida">Everything before you build</a>
-        </div>
-      </div>
-      <div class="hasmenu">
-        <a href="trades">Trades</a>
-        <div class="menu">
-          <a href="painting">Painting &amp; coatings</a>
-          <a href="caulking">Caulking &amp; sealants</a>
-          <a href="stone-care">Stone &amp; terrace care</a>
-          <a href="metalwork">Metalwork care</a>
-          <a href="historic">Historic &amp; landmark</a>
-          <a href="irrigation">Irrigation</a>
-          <a href="commercial-irrigation">Commercial irrigation</a>
-          <a href="holiday-lighting">Holiday lighting</a>
-          <a href="systems">Systems &amp; controls</a>
-          <a href="restoration">Restoration</a>
-        </div>
-      </div>
-      <a href="gallery">Work</a>
-      <a href="about">Standard</a>
-      <a href="insights">Notes</a>
-      <a href="locations">Locations</a>
-    </nav>
-    <div class="hcta">
-      <a class="login" href="https://portal.amalfibg.com/">Client login</a>
-      <a class="btn btn-primary" href="#book">Book a visit</a>
     </div>
-    <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Menu">
-    <label for="navtoggle" class="burger" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav class="drawer">
-      <details class="d-acc">
-        <summary>Estates</summary>
-        <a class="d-sub" href="estates">Estates overview</a>
-        <a class="d-sub" href="estate-renovation">Estate renovation</a>
-        <a class="d-sub" href="seawall-and-dock-care">Seawall &amp; dock care</a>
-        <a class="d-sub" href="home-watch">Home watch</a>
-        <a class="d-sub" href="glass-restoration">Glass restoration</a>
-        <a class="d-sub" href="pool-and-water-features">Pool &amp; water features</a>
-        <a class="d-sub" href="grounds-oversight">Grounds oversight</a>
-        <a class="d-sub" href="irrigation">Irrigation</a>
-        <a class="d-sub" href="holiday-lighting">Holiday lighting</a>
-        <a class="d-sub" href="interior-systems">Interior systems</a>
-      </details>
-      <a href="mechanical">Mechanical</a>
-      <details class="d-acc">
-        <summary>Construction</summary>
-        <a class="d-sub" href="construction">Construction overview</a>
-        <a class="d-sub" href="building-a-custom-home-south-florida">Building a custom home</a>
-        <a class="d-sub" href="waterfront-estate-construction">Waterfront estates</a>
-        <a class="d-sub" href="home-additions-and-second-storey">Additions &amp; second story</a>
-        <a class="d-sub" href="before-you-buy-the-land">Before you buy the land</a>
-        <a class="d-sub" href="building-in-south-florida">Everything before you build</a>
-        <a class="d-sub" href="condo-renovation">Condominium renovation</a>
-        <a class="d-sub" href="condominium-compliance-florida">Condominium compliance</a>
-        <a class="d-sub" href="broward-25-year-building-safety-inspection">Commercial recertification</a>
-      </details>
-      <details class="d-acc">
-        <summary>Trades</summary>
-        <a class="d-sub" href="trades">Trades overview</a>
-        <a class="d-sub" href="painting">Painting &amp; coatings</a>
-        <a class="d-sub" href="caulking">Caulking &amp; sealants</a>
-        <a class="d-sub" href="stone-care">Stone &amp; terrace care</a>
-        <a class="d-sub" href="metalwork">Metalwork care</a>
-        <a class="d-sub" href="historic">Historic &amp; landmark</a>
-        <a class="d-sub" href="irrigation">Irrigation</a>
-        <a class="d-sub" href="commercial-irrigation">Commercial irrigation</a>
-        <a class="d-sub" href="holiday-lighting">Holiday lighting</a>
-        <a class="d-sub" href="systems">Systems &amp; controls</a>
-        <a class="d-sub" href="window-and-glass-care">Window &amp; glass care</a>
-        <a class="d-sub" href="exterior-washing">Exterior washing</a>
-        <a class="d-sub" href="collector-garage">Collector garages</a>
-        <a class="d-sub" href="restoration">Restoration</a>
-      </details>
-      <a href="gallery">Selected work</a>
-      <a href="about">Our standard</a>
-      <a href="insights">Field notes</a>
-      <a href="locations">Locations</a>
-      <a href="coverage">Coverage</a>
-      <a href="contact">Inquire</a>
-      <a href="https://portal.amalfibg.com/">Client login</a>
-      <a class="d-mail" href="mailto:hello@amalfibg.com">hello@amalfibg.com</a>
-    </nav>
-
+    <div class="hcta">
+      <a class="tel" href="tel:+17544322225" aria-label="Call (754) 432-2225">(754) 432-2225</a>
+      <a class="btn btn-primary" href="#book">Book</a>
+    </div>
   </div>
 </header>
 
 <main>
 
-  <section class="rail hero center" style="padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(26px,3vw,40px)">
-    <svg class="arch" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 25 V13 a18 12 0 0 1 36 0 V25" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-    <p class="label">Irrigation service &middot; Broward County</p>
-    <h1 style="margin-top:20px">Irrigation, put right.</h1>
-    <p class="lede">Repairs and re-tuning for residential and estate sprinkler systems. Parts and pumps on the van, and same-day calls where we can. The first walk-through of your system is complimentary.</p>
-    <div class="actions" style="margin-top:30px">
-      <a class="btn btn-primary" href="#book">Book a visit</a>
+  <section class="rail hero center lp-hero">
+    <p class="label">Sprinkler &amp; irrigation repair &middot; Broward County</p>
+    <h1 id="lp-h1" style="margin-top:18px">Sprinkler repair across Broward</h1>
+    <p class="lede"><strong>Your first visit is a free full-system check.</strong> A manager and a technician walk the whole system with you, test every zone and give you a dated photo report and a written quote. You only pay if you approve the work.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#book">Book your free system check</a>
       <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
     </div>
-    <p class="small iv-towns"><a href="fort-lauderdale">Fort Lauderdale</a> &middot; Las Olas Isles &middot; Rio Vista &middot; Coral Ridge &middot; Lighthouse Point &middot; <a href="hillsboro-beach">Hillsboro Beach</a> &middot; Pompano Beach &middot; Plantation &middot; Weston &middot; Parkland &middot; Coral Springs &middot; and across Broward County</p>
   </section>
 
-  <section class="sec" id="book" style="padding-top:clamp(14px,2vw,28px)">
+  <ul class="proof" aria-label="What you can count on">
+    <li>Free first visit: a full-system check</li>
+    <li>Two-hour arrival window, confirmed by text</li>
+    <li>Photo report after every visit</li>
+    <li>Parts on the van</li>
+    <li>Fully insured</li>
+  </ul>
+
+  <section class="sec" id="book" style="padding-top:clamp(26px,3.4vw,44px)">
     <div class="rail two" style="margin-top:0">
       <div class="formwrap" id="iv-wrap">
-        <h2 style="font-family:var(--display);letter-spacing:.02em;font-size:1.32rem">Book a visit</h2>
-        <p class="small" style="margin-top:8px">Under a minute. Pick a time that suits and we will text to confirm it.</p>
+        <h2 style="font-family:var(--display);letter-spacing:.02em;font-size:1.45rem">Book your free system check</h2>
+        <p class="small" style="margin-top:8px">Takes under a minute. Pick a day and a time of day, and we text you a two-hour arrival window.</p>
         <form id="visit" novalidate>
           <fieldset class="f-full iv-set" id="iv-dayset">
             <legend>Preferred day</legend>
@@ -252,7 +226,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           </fieldset>
 
           <fieldset class="f-full iv-set" id="iv-winset">
-            <legend>Preferred window</legend>
+            <legend>Time of day</legend>
             <div class="chips chips-win">
               <label class="chip"><input type="radio" name="window" value="Morning 8–11" required><span><b>Morning</b><i>8–11</i></span></label>
               <label class="chip"><input type="radio" name="window" value="Midday 11–2"><span><b>Midday</b><i>11–2</i></span></label>
@@ -277,16 +251,18 @@ input[aria-invalid="true"]{border-color:var(--terra)}
               <option>Something else</option>
             </select>
           </div>
-          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="iv-email-hint" required aria-required="true"><p class="iv-hint" id="iv-email-hint">For your photo report and written quote.</p></div>
-          <div class="f-full"><label for="iv-notes">Notes <span class="opt">optional</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
-          <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it at the walk-through.</small></span></label></div>
+          <div><label for="iv-email">Email <span class="opt">(optional, for your photo report)</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          <div class="f-full"><label for="iv-notes">Notes <span class="opt">(optional)</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
+          <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it on the visit.</small></span></label></div>
+          <div class="iv-hp" aria-hidden="true"><label for="iv-hp">Leave this field empty</label><input id="iv-hp" name="hp_extra" type="text" tabindex="-1" autocomplete="off"></div>
           <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
           <p class="f-full iv-error" id="iv-error" role="alert" hidden></p>
           <div class="f-full">
-            <button class="btn btn-primary" type="submit" id="iv-submit" style="width:100%">Request this visit</button>
-            <p class="small center" style="margin-top:12px">Complimentary walk-through. We&rsquo;ll text to confirm the time.</p>
-            <p class="small center" id="iv-after" hidden style="margin-top:6px">The office is closed for the evening. Book here and we will confirm first thing in the morning. Water running that will not stop? Call (754) 432-2225.</p>
-            <p class="small center" style="margin-top:6px">By booking, you agree to receive texts from Amalfi Group about this visit. Reply STOP to opt out.</p>
+            <button class="btn btn-primary" type="submit" id="iv-submit" style="width:100%;min-height:52px">Book my free system check</button>
+            <p class="iv-free">Free. No obligation. We text to confirm your window.</p>
+            <p class="small center" style="margin-top:4px">You only pay if you approve work.</p>
+            <p class="small center" id="iv-after" hidden style="margin-top:8px">Booking online is fastest after hours. We confirm first thing in the morning.</p>
+            <p class="small center" style="margin-top:8px;font-size:.86rem">By booking, you agree to receive texts from Amalfi Group about this visit. Reply STOP to opt out.</p>
           </div>
         </form>
         <noscript><p class="small" style="margin-top:16px">This form needs JavaScript. Call <a href="tel:+17544322225">(754) 432-2225</a> and we will book the visit by phone.</p></noscript>
@@ -294,11 +270,12 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
       <aside>
         <div class="panel">
-          <h3>How it works</h3>
+          <h3>How your first visit works</h3>
           <ol class="steps" style="margin-top:6px">
-            <li><div><strong>Pick a time</strong><span>Choose a day and a window. We text to confirm it, text again when we are on the way, and arrive within the window. Punctuality is the standard, not a promotion.</span></div></li>
-            <li><div><strong>The technician walks the system</strong><span>Every zone, start to finish. Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness, on the same visit wherever possible.</span></div></li>
-            <li><div><strong>A photo report in your portal</strong><span>Dated photographs of what was found and what was done, for you or your house manager.</span></div></li>
+            <li><div><strong>We arrive in the window</strong><span>You pick the day and the time of day. We text a two-hour arrival window, and text again when we are on the way.</span></div></li>
+            <li><div><strong>Two of us test every zone, free</strong><span>A manager and a technician walk the system with you. Each zone is run and watched, and the heads, valves, controller and rain sensor are checked.</span></div></li>
+            <li><div><strong>A photo report and a written quote</strong><span>Dated photographs of what was found, with a quote in writing. Nothing is repaired, and nothing is owed, until you approve it.</span></div></li>
+            <li><div><strong>Repairs, usually the same visit</strong><span>Common parts are on the van. Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness.</span></div></li>
           </ol>
         </div>
 
@@ -308,11 +285,51 @@ input[aria-invalid="true"]{border-color:var(--terra)}
             <li style="font-family:var(--display);font-size:1.5rem;letter-spacing:.04em;padding-bottom:4px">
               <a href="tel:+17544322225" style="color:var(--oliva)">(754) 432-2225</a>
             </li>
-            <li>Water running and it will not stop? Call any time, day or night.</li>
+            <li>Water running and won&rsquo;t stop? Call (754) 432-2225 and leave a message; we return calls first.</li>
             <li>Language assistance in English, German and Albanian.</li>
           </ul>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="rail narrow">
+      <div class="center">
+        <p class="label">The difference</p>
+        <h2 style="margin-top:18px">Why Broward homeowners switch to Amalfi</h2>
+      </div>
+      <table class="vs">
+        <thead>
+          <tr><th scope="col"><span class="vh">What you get</span></th><th scope="col">The usual approach</th><th scope="col" class="us">Amalfi</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Arrival</th><td data-h="The usual approach">Sometime that day</td><td class="us" data-h="Amalfi">A two-hour window, confirmed by text</td></tr>
+          <tr><th scope="row">The fix</th><td data-h="The usual approach">Replace the head you point at</td><td class="us" data-h="Amalfi">Every zone tested, the cause found</td></tr>
+          <tr><th scope="row">The record</th><td data-h="The usual approach">Nothing in writing</td><td class="us" data-h="Amalfi">Dated photo report and written quote</td></tr>
+        </tbody>
+      </table>
+      <p class="center" style="margin-top:30px"><a class="btn btn-primary" href="#book">Book your free system check</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="rail lp-report">
+      <div>
+        <p class="label">What you get after every visit</p>
+        <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">A dated photo report, not a verbal summary</h2>
+        <p style="margin-top:18px;color:var(--ink-2)">After each visit you receive a report with dated photographs: what was tested, what was found, and what was done. The written quote for anything still open comes with it.</p>
+        <p style="margin-top:14px;color:var(--ink-2)">You can read it without having been home, and share it with a house manager or a landscaper. On the next visit, the last report is where we start.</p>
+        <ul class="cp-list" style="margin-top:18px">
+          <li style="padding:9px 0;color:var(--ink-2)">Photographs stamped with the date and time</li>
+          <li style="padding:9px 0;color:var(--ink-2)">Findings listed plainly, with what needs work marked</li>
+          <li style="padding:9px 0;color:var(--ink-2)">A written quote before any repair starts</li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <div class="phone"><img src="img/portal/report.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A sample visit report in the Amalfi client portal: written findings with items marked as needing work, a Download PDF button, and photographs stamped with the date and time."></div>
+        <figcaption class="small">A sample visit report from the client portal. Yours covers the irrigation system.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -327,12 +344,12 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <li><strong>Broken and misaligned heads</strong><span>Replaced, leveled and aimed off the house and the glass.</span></li>
         <li><strong>Leaks and soggy patches</strong><span>Found at the line, not guessed at from the surface.</span></li>
         <li><strong>Valves and solenoids</strong><span>Stuck open, stuck shut, or weeping between cycles.</span></li>
-        <li><strong>Pumps cycling or losing prime</strong><span>Short-cycling, air in the suction line, pressure that drops away.</span></li>
+        <li><strong>Pumps cycling or losing prime</strong><span>Diagnosed on the visit. Pump repair is done by a licensed contractor we book.</span></li>
         <li><strong>Controllers and rain sensors</strong><span>Reprogrammed, tested and left with a schedule that makes sense.</span></li>
         <li><strong>Coverage gaps and brown spots</strong><span>Nozzles, pressure and run times matched to the planting.</span></li>
         <li><strong>Salt-air corrosion</strong><span>Fittings, wire splices and pump hardware on waterfront systems.</span></li>
       </ul>
-      <p class="small center" style="margin-top:30px">Planning a new system or an upgrade? See <a href="#installs">new systems &amp; upgrades</a>.</p>
+      <p class="small center iv-towns">Serving Broward County only: Fort Lauderdale, Las Olas Isles, Rio Vista, Coral Ridge, Lighthouse Point, Hillsboro Beach, Pompano Beach, Plantation, Davie, Weston, Coral Springs and Parkland.</p>
     </div>
   </section>
 
@@ -342,139 +359,68 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <div>
           <p class="label">New systems &amp; upgrades</p>
           <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">Designed around the house and the planting</h2>
-          <p style="margin-top:18px;color:var(--ink-2)">A new system is laid out for the property it waters, not drawn from a template. Zones are set by plant type, sun and exposure, so the lawn, the beds and the shaded side of the house each get what they need, and no more.</p>
-          <p style="margin-top:14px;color:var(--ink-2)">On older waterfront lots, salt air and sandy soil wear a system down. We replace it outright, or retrofit what is still sound with a smart controller, new valves and heads. Where the county licenses the trade, the installation is carried out by a county-certified irrigation contractor we book and witness, and pump repair and replacement by a licensed contractor, booked and witnessed the same way.</p>
-          <p style="margin-top:14px;color:var(--ink-2)">It starts with the complimentary walk-through.</p>
-          <p style="margin-top:22px"><a class="btn btn-ghost" href="#book">Book the walk-through</a></p>
+          <p style="margin-top:18px;color:var(--ink-2)">A new system is laid out for the property it waters. Zones are set by plant type, sun and exposure, with a smart controller and drip lines for beds and planters. Older systems are replaced outright or retrofitted where the pipework is still sound.</p>
+          <p style="margin-top:14px;color:var(--ink-2)">Where the county licenses the trade, the installation is carried out by a county-certified irrigation contractor we book and witness, and pump repair and replacement by a licensed contractor, booked and witnessed the same way.</p>
+          <p style="margin-top:22px"><a class="btn btn-ghost" href="#book">Start with the free system check</a></p>
         </div>
-        <aside class="panel">
-          <h3>What it includes</h3>
+        <aside class="panel" id="care-plan">
+          <h3>Seasonal care plan</h3>
+          <p style="color:var(--ink-2);font-size:1.04rem;margin-bottom:8px">A repair puts the system right. A visit each season keeps it that way, on a date set in advance.</p>
           <ul class="cp-list">
-            <li>A layout designed around the house and the planting</li>
-            <li>Zones by plant type, sun and exposure</li>
-            <li>A smart controller that adjusts to the weather and your local watering days, and helps cut water use</li>
-            <li>Drip lines for beds and planters</li>
-            <li>Older systems replaced or retrofitted, with salt and sandy soil in mind</li>
-            <li>A drawing of the system and a zone map, handed over when we finish</li>
-            <li>A dated photo record in your portal</li>
+            <li>Every zone run and watched, four times a year</li>
+            <li>Heads cleaned, leveled and aimed off the house</li>
+            <li>Controller reset for the season and your local watering days</li>
+            <li>A photo report after each visit</li>
+            <li>Priority scheduling for repairs between visits</li>
           </ul>
+          <p class="small" style="margin-top:12px">Tick the care plan box when you book and we will go through it on the visit.</p>
         </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="rail">
-      <div class="center">
-        <p class="label">Why Amalfi</p>
-        <h2 style="margin-top:18px">Service kept to the standard of the house</h2>
-      </div>
-      <div class="three">
-        <div>
-          <h3>Every visit is recorded</h3>
-          <p>Dated photographs go into a private client portal after each visit. You, or your house manager, see what was found and what was fixed without having been there.</p>
-        </div>
-        <div>
-          <h3>The whole system, not one head</h3>
-          <p>The technician walks every zone, not only the head you called about. One fault is usually sitting beside a second that has not shown itself yet.</p>
-        </div>
-        <div>
-          <h3>A tidy crew</h3>
-          <p>Uniformed, careful with beds and paving, and the vans are kept clean. Valve boxes are closed and the ground is left as it was found.</p>
-        </div>
-        <div>
-          <h3>Independently owned</h3>
-          <p>Not a franchise. The people who answer the phone are the people answerable for the work.</p>
-        </div>
-        <div>
-          <h3>Three languages</h3>
-          <p>Language assistance in English, German and Albanian, for owners and for household staff.</p>
-        </div>
-        <div>
-          <h3>One call for the rest of the house</h3>
-          <p>When you want it, the same firm looks after the rest of the property under <a href="estates">Amalfi Estates</a>. Only when you want it.</p>
-        </div>
       </div>
     </div>
   </section>
 
   <section class="sec band">
-    <div class="rail">
-      <div class="two even" style="margin-top:0">
-        <div>
-          <p class="label">On the water, and inland</p>
-          <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">Canal and ocean-side systems wear differently</h2>
-          <p style="margin-top:18px;color:var(--ink-2)">Salt air works into wire splices, solenoids and pump hardware long before anything fails outright. Many waterfront systems also draw from a well or from brackish water, which stains, clogs nozzles from the inside and is hard on a pump. We look over the pump, the intake and the filtration as part of the visit, not only the heads.</p>
-        </div>
-        <div>
-          <p class="label">Dry season</p>
-          <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">December to May is when faults show</h2>
-          <p style="margin-top:18px;color:var(--ink-2)">Through the wet months the rain covers for a weak zone. In the dry season, roughly December to May, the same zone turns brown within two weeks. It is the right moment to have the system walked, and to have the controller set to your county&rsquo;s watering days, which we do on the visit.</p>
-          <p style="margin-top:22px"><a class="btn btn-ghost" href="#book">Book a visit</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="care-plan">
-    <div class="rail">
-      <div class="two even" style="margin-top:0">
-        <div>
-          <p class="label">Seasonal care plan</p>
-          <h2 style="margin-top:18px;font-size:clamp(1.5rem,2.6vw,2rem)">Irrigation care, four times a year</h2>
-          <p style="margin-top:18px;color:var(--ink-2)">A repair puts the system right. A visit each season keeps it that way. For waterfront homes, we come back once a season, on a date set in advance, and catch what salt, sand and a changing schedule do to a system before it shows on the lawn or the glass.</p>
-          <p style="margin-top:14px;color:var(--ink-2)">Repairs between visits get priority scheduling. The plan is set up after your complimentary walk-through, once we have seen the system.</p>
-          <p style="margin-top:22px"><a class="btn btn-ghost" href="#book">Book the walk-through</a></p>
-        </div>
-        <aside class="panel">
-          <h3>Each visit</h3>
-          <ul class="cp-list">
-            <li>Every zone run and watched, start to finish</li>
-            <li>Heads cleaned, leveled and aimed off the house</li>
-            <li>Valves and wiring checked</li>
-            <li>Rain sensor tested</li>
-            <li>Controller reset for the season, dry or rainy, to your local watering days</li>
-            <li>Anything wearing out flagged early, before it fails</li>
-            <li>A photo report in your portal after the visit</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
     <div class="rail narrow">
       <div class="center">
         <p class="label">Questions</p>
         <h2 style="margin-top:18px">Before you book</h2>
       </div>
       <div class="faq">
-        <details open><summary>Do you give prices over the phone?</summary>
-          <p>We walk the system first, so the answer you get is an accurate one and not a guess. The walk-through is complimentary, and there&rsquo;s no obligation to go ahead with anything we find.</p>
+        <details open><summary>Is the system check really free?</summary>
+          <p>Yes. The first visit is always free. A manager and a technician walk the whole system with you, run and test every zone, and check the heads, valves, controller and rain sensor. You get a dated photo report and a written quote. There is no obligation, and you only pay if you approve work.</p>
         </details>
-        <details><summary>Do you work with my landscaper?</summary>
-          <p>Yes. We work alongside your landscape crew and your house manager, and the photo report can be shared with either.</p>
+        <details><summary>Is the repair free as well?</summary>
+          <p>No. The check is free. Repairs are quoted in writing first, and where you approve the quote they are usually done on the same visit, because common parts are on the van.</p>
+        </details>
+        <details><summary>Do you give prices over the phone?</summary>
+          <p>We test the system first, so the figure you get is an accurate one and not a guess. The quote is in writing, and the visit that produces it is free.</p>
+        </details>
+        <details><summary>Who carries out the repair?</summary>
+          <p>Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness. Pump repair and replacement is done by a licensed contractor, booked and witnessed the same way. Amalfi is fully insured.</p>
+        </details>
+        <details><summary>Do you sell parts?</summary>
+          <p>No. We repair and maintain systems and do not sell parts over the counter. If a part is all you need, an irrigation supply house is the better stop.</p>
         </details>
         <details><summary>Do you install new systems?</summary>
           <p>Yes. Full <a href="#installs">installations, redesigns and upgrades</a>, as well as repairs. Choose &ldquo;New installation or redesign&rdquo; when you book and we will walk the property with that in mind.</p>
         </details>
         <details><summary>Do you offer ongoing maintenance?</summary>
-          <p>Yes. A <a href="#care-plan">seasonal care plan</a>: a scheduled visit four times a year, with a photo report after each one and priority on repairs in between. We set it up after the complimentary walk-through.</p>
+          <p>Yes. A <a href="#care-plan">seasonal care plan</a> is a scheduled visit four times a year, with a photo report after each one and priority on repairs in between. We set it up after the first system check.</p>
         </details>
         <details><summary>Which areas do you cover?</summary>
-          <p>Irrigation visits are booked across Broward County: Fort Lauderdale and its waterfront neighborhoods, including Rio Vista, Las Olas Isles, Harbor Beach and Coral Ridge; Lauderdale-by-the-Sea, Lighthouse Point, Hillsboro Beach and Pompano Beach; and inland in Plantation, Davie, Weston, Coral Springs and Parkland. We do not take irrigation work in Palm Beach or Miami-Dade County. Our estate programs run from <a href="jupiter">Jupiter</a> to <a href="miami">Miami</a>.</p>
+          <p>Broward County only. That includes Fort Lauderdale and its waterfront neighborhoods, Lauderdale-by-the-Sea, Lighthouse Point, Hillsboro Beach and Pompano Beach, and inland Plantation, Davie, Weston, Coral Springs and Parkland. We do not take irrigation work in Palm Beach or Miami-Dade County.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="cta band">
+  <section class="cta">
     <div class="rail">
       <svg class="arch" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 25 V13 a18 12 0 0 1 36 0 V25" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-      <h2 style="margin-top:0">Have it put right before the dry months</h2>
-      <p class="lede">Pick a day and a window. We will text to confirm.</p>
+      <h2 style="margin-top:0">Find out what your system needs</h2>
+      <p class="lede">The dry season, roughly December to May, is when a weak zone shows. The first visit is free, the quote is in writing, and you only pay if you approve the work.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#book">Book a visit</a>
+        <a class="btn btn-primary" href="#book">Book your free system check</a>
         <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
       </div>
     </div>
@@ -482,63 +428,93 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 </main>
 
 <div class="iv-bar" id="iv-bar">
-  <a class="btn btn-primary" href="#book">Book a visit</a>
   <a class="btn btn-ghost" href="tel:+17544322225" aria-label="Call (754) 432-2225">Call</a>
+  <a class="btn btn-primary" href="#book">Book free check</a>
 </div>
 
-<footer class="site">
+<footer class="site lp-foot">
   <div class="rail">
-    <div class="fgrid">
-      <div>
-        <a class="brand" href="/" style="margin-bottom:16px">
-          <svg class="mark" viewBox="0 0 100 124" aria-hidden="true"><path d="M16 114 V58 a34 34 0 0 1 68 0 V114 H76 V58 a26 26 0 0 0 -52 0 V114 Z" fill="currentColor"/><path d="M45 19 L55 19 L53.5 47 L46.5 47 Z" fill="currentColor"/><rect x="10" y="118" width="80" height="3.6" fill="currentColor"/></svg>
-          <b>Amalfi <small>Group</small></b>
-        </a>
-        <p class="small" style="max-width:36ch">Commercial mechanical services, waterfront estate care and construction across South Florida, from Jupiter to Miami.</p>
-      </div>
-      <div><h4>Divisions</h4><ul>
-        <li><a href="estates">Estates</a></li>
-        <li><a href="mechanical">Mechanical</a></li>
-        <li><a href="construction">Construction</a></li>
-        <li><a href="building-in-south-florida">Before you build</a></li>
-        <li><a href="trades">All trades</a></li>
-      </ul></div>
-      <div><h4>Trades</h4><ul>
-        <li><a href="painting">Painting</a></li>
-        <li><a href="caulking">Caulking</a></li>
-        <li><a href="stone-care">Stone care</a></li>
-        <li><a href="metalwork">Metalwork</a></li>
-        <li><a href="historic">Historic</a></li>
-        <li><a href="irrigation">Irrigation</a></li>
-        <li><a href="systems">Controls</a></li>
-        <li><a href="restoration">Restoration</a></li>
-      </ul></div>
-      <div><h4>The house</h4><ul>
-        <li><a href="gallery">Selected work</a></li>
-        <li><a href="insights">Field notes</a></li>
-        <li><a href="about">Our standard</a></li>
-        <li><a href="locations">Locations</a></li>
-        <li><a href="coverage">Coverage</a></li>
-        <li><a href="contact">Inquire</a></li>
-      </ul></div>
-      <div><h4>Inquiries</h4><ul>
-        <li><a href="tel:+17544322225">(754) 432-2225</a></li>
-        <li><a href="mailto:hello@amalfibg.com">hello@amalfibg.com</a></li>
-        <li>Fort Lauderdale, Florida</li>
-        <li>Inquiries answered same business day</li>
-        <li><a href="https://www.linkedin.com/company/amalfibg/" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://www.facebook.com/profile.php?id=61596117256149" rel="noopener">Facebook</a></li>
-        <li><a href="https://www.instagram.com/amalfibg/" rel="noopener">Instagram</a></li>
-      </ul></div>
-    </div>
     <div class="legal">
-      <span>© 2026 Amalfi Building Group LLC</span>
+      <span>© 2026 Amalfi Building Group LLC &middot; Fort Lauderdale, Florida</span>
+      <span><a href="tel:+17544322225">(754) 432-2225</a> &middot; <a href="mailto:hello@amalfibg.com">hello@amalfibg.com</a></span>
       <span>Permitted work is performed by contractors licensed in that trade, pulling their own permits</span>
-      <span><a href="about#licensing">Licensing</a></span>
-      <span><a href="privacy">Privacy</a></span>
+      <span><a href="about#licensing">Licensing</a> &middot; <a href="privacy">Privacy</a> &middot; <a href="/">amalfibg.com</a></span>
     </div>
   </div>
 </footer>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is the system check really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The first visit is always free. A manager and a technician walk the whole system with you, run and test every zone, and check the heads, valves, controller and rain sensor. You get a dated photo report and a written quote. There is no obligation, and you only pay if you approve work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the repair free as well?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The check is free. Repairs are quoted in writing first, and where you approve the quote they are usually done on the same visit, because common parts are on the van."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you give prices over the phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We test the system first, so the figure you get is an accurate one and not a guess. The quote is in writing, and the visit that produces it is free."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who carries out the repair?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness. Pump repair and replacement is done by a licensed contractor, booked and witnessed the same way. Amalfi is fully insured."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you sell parts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We repair and maintain systems and do not sell parts over the counter. If a part is all you need, an irrigation supply house is the better stop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you install new systems?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Full installations, redesigns and upgrades, as well as repairs. Choose “New installation or redesign” when you book and we will walk the property with that in mind."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you offer ongoing maintenance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A seasonal care plan is a scheduled visit four times a year, with a photo report after each one and priority on repairs in between. We set it up after the first system check."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which areas do you cover?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Broward County only. That includes Fort Lauderdale and its waterfront neighborhoods, Lauderdale-by-the-Sea, Lighthouse Point, Hillsboro Beach and Pompano Beach, and inland Plantation, Davie, Weston, Coral Springs and Parkland. We do not take irrigation work in Palm Beach or Miami-Dade County."
+   }
+  }
+ ]
+}
+</script>
 
 <script>
 (function(){
@@ -599,14 +575,13 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     return out;
   }
   var DAYS=upcomingDays();
-  // Outside Mon–Sat 8am–6pm in Florida, point people to the form; calls stay open for emergencies.
+  // Outside Mon–Sat 8am–6pm in Florida, show the after-hours line under the button.
   (function afterHours(){
     try{
       var f=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hour12:false,weekday:'short'}).formatToParts(new Date()),h=12,wd='Mon',i;
       for(i=0;i<f.length;i++){if(f[i].type==='hour'){h=+f[i].value%24;}if(f[i].type==='weekday'){wd=f[i].value;}}
       if(wd==='Sun'||h<8||h>=18){
         var n=document.getElementById('iv-after');if(n){n.hidden=false;}
-        var c=document.querySelector('#iv-bar a[href^="tel:"]');if(c){c.textContent='Emergency';}
       }
     }catch(e){}
   })();
@@ -772,6 +747,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       name:val('name'),phone:val('phone'),email:val('email'),
       address:val('address'),issue:val('issue'),notes:val('notes'),
       botcheck:form.elements.botcheck&&form.elements.botcheck.checked?'on':'',
+      hp:val('hp_extra'),
       carePlan:!!(form.elements.care_plan&&form.elements.care_plan.checked)
     };
     var problems=[];
@@ -781,8 +757,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     if(!v.name){flag(form.elements.name,null,'Please add your name.');}
     if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a mobile number we can text, with the area code.');}
     if(!v.address){flag(form.elements.address,null,'Please add the property address or neighborhood.');}
-    if(!v.email){flag(form.elements.email,null,'Please add your email for the visit confirmation.');}
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
+    // Email is optional. It is only checked when something was typed.
+    if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right. Fix it, or leave it empty.');}
     if(problems.length){
       showError(problems.length===1?problems[0].msg:'A few things are missing: '+problems.map(function(p){return p.msg.replace(/^Please /,'').replace(/\.$/,'');}).join('; ')+'.');
       try{problems[0].focus.focus();}catch(e){}
@@ -810,16 +786,16 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     try{done.focus();}catch(e){}
   }
 
-  // Bot timer: a submit inside 3 seconds of page load is a bot. It gets the
-  // normal success screen, but nothing is sent and no lead is tracked.
-  var BORN=Date.now();
+  // Honeypot: people never see the hp_extra field or the botcheck box, so a
+  // submit with either one filled is a bot. It gets the normal success screen,
+  // but nothing is sent and no lead is tracked.
   var tracked=false,sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(sending){return;}
     var v=read();
     if(!v){return;}
-    if(Date.now()-BORN<3000){succeed(v);return;}
+    if(v.hp||v.botcheck){succeed(v);return;}
 
     var emailOn=ACCESS_KEY.indexOf('REPLACE')!==0;
     if(!emailOn&&!PORTAL_LEAD_URL){showError(FAIL);return;}
@@ -844,7 +820,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       if(settled){return;}
       if(!ok){left-=1;if(left>0){return;}}
       settled=true;sending=false;
-      if(!ok){btn.disabled=false;btn.textContent='Request this visit';showError(FAIL);return;}
+      if(!ok){btn.disabled=false;btn.textContent='Book my free system check';showError(FAIL);return;}
       if(!tracked){
         tracked=true;
         var gl={lead_type:'irrigation_visit',division:DIVISION,preferred_window:v.window,value:1,currency:'USD'};
@@ -857,14 +833,28 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     sendToPortal(lead).then(done,function(){done(false);});
   });
 
-  // Sticky bar: step aside while the form itself is on screen.
-  if(bar&&typeof IntersectionObserver==='function'){
-    new IntersectionObserver(function(entries){
-      if(bar.getAttribute('data-done')){return;}
-      var on=entries[0].isIntersecting;
-      bar.className='iv-bar'+(on?' is-away':'');
-    },{threshold:0.08}).observe(wrap);
+  // Sticky bar: stays put on phones, and steps aside while someone is typing
+  // in the form so it never sits between the keyboard and the field.
+  if(bar){
+    form.addEventListener('focusin',function(e){
+      var t=e.target&&e.target.tagName;
+      if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA'){
+        if(e.target.type==='radio'||e.target.type==='checkbox'){return;}
+        if(!bar.getAttribute('data-done')){bar.className='iv-bar is-away';}
+      }
+    });
+    form.addEventListener('focusout',function(){
+      if(!bar.getAttribute('data-done')){bar.className='iv-bar';}
+    });
   }
+
+  // Headline matched to the ad group: ?h=irrigation or ?h=notworking.
+  (function headline(){
+    var H={irrigation:'Irrigation repair across Broward',notworking:'Sprinkler not working? We’ll find out why.'},q,k,h1;
+    try{q=new URLSearchParams(location.search);k=q.get('h');}catch(e){return;}
+    h1=document.getElementById('lp-h1');
+    if(h1&&k&&Object.prototype.hasOwnProperty.call(H,k)){h1.textContent=H[k];}
+  })();
 })();
 </script>
 <script src="analytics.js?v=1" defer></script>
