@@ -43,12 +43,52 @@ label{font-size:.72rem;letter-spacing:.16em}
 .lp-head .tel:hover{color:var(--oliva)}
 @media (max-width:520px){.lp-head .hcta .btn{display:none}.lp-head .brand b{font-size:1.12rem}}
 
-.lp-hero{padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(22px,3vw,36px)}
-.lp-hero h1{max-width:17ch}
-.lp-hero .lede{color:var(--ink);margin-top:22px}
-.lp-hero .lede strong{font-weight:500}
-.lp-hero .lp-plan{max-width:56ch;margin:14px auto 0;font-family:var(--util);font-weight:400;font-size:1.04rem;line-height:1.5;color:var(--ink-2)}
-.lp-hero .actions{margin-top:28px}
+/* hero: words on the left, the van on the right; stacked on phones */
+.lp-hero{padding-top:clamp(26px,4.4vw,60px);padding-bottom:clamp(28px,4vw,56px)}
+.lp-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,4.6vw,64px);align-items:center}
+.lp-hero h1{max-width:16ch;margin-inline:0}
+.lp-hero .lede{color:var(--ink);margin:20px 0 0;max-width:40ch}
+.lp-ticks{margin-top:22px;display:grid;gap:10px}
+.lp-ticks li{display:flex;gap:12px;align-items:flex-start;font-family:var(--util);font-weight:400;font-size:1.04rem;line-height:1.45;color:var(--ink)}
+.lp-ticks svg{flex:0 0 auto;width:20px;height:20px;margin-top:2px;color:var(--oliva)}
+.lp-hero .actions{margin-top:28px;justify-content:flex-start}
+.lp-hero .actions .btn{min-height:52px;padding-inline:22px}
+.lp-hero-fig{margin:0;position:relative}
+.lp-hero-fig img{display:block;width:100%;height:auto;aspect-ratio:1600/938;object-fit:cover;background:var(--stone-deep);
+  border:1px solid var(--line-soft);box-shadow:0 2px 4px var(--shadow),0 30px 60px -34px var(--shadow-deep)}
+.lp-hero-fig figcaption{margin-top:12px;font-family:var(--util);font-size:.86rem;font-weight:400;letter-spacing:.04em;color:var(--muted)}
+@media (max-width:880px){
+  .lp-hero-grid{grid-template-columns:1fr;gap:26px}
+  .lp-hero .actions .btn{flex:1 1 220px}
+}
+
+/* how it works, three steps */
+.lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);counter-reset:st}
+.lp-steps li{position:relative;padding:22px 22px 22px 74px;background:var(--card);border:1px solid var(--line);min-width:0;
+  box-shadow:0 1px 2px var(--shadow),0 18px 36px -26px var(--shadow-deep)}
+.lp-steps li::before{counter-increment:st;content:counter(st);position:absolute;left:20px;top:20px;width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--oliva);color:var(--oliva);
+  font-family:var(--display);font-size:1.2rem;line-height:1}
+.lp-steps strong{display:block;font-family:var(--display);font-weight:400;font-size:1.14rem;line-height:1.25;letter-spacing:.015em}
+.lp-steps span{display:block;margin-top:6px;font-family:var(--util);font-weight:400;font-size:.98rem;line-height:1.5;color:var(--ink-2)}
+@media (max-width:880px){.lp-steps{grid-template-columns:1fr;gap:12px}.lp-steps li{padding:18px 18px 18px 70px}}
+
+/* service and reason tiles with an icon */
+.fixes .ico{display:block;width:34px;height:34px;color:var(--oliva);margin:0 0 14px}
+.fixes .ico svg{width:100%;height:100%}
+@media (max-width:600px){.fixes li{display:grid;grid-template-columns:30px 1fr;column-gap:14px;align-items:start}.fixes .ico{grid-row:1 / 3;width:30px;height:30px;margin:0}}
+
+/* full-width estate photograph with words over it */
+.lp-estate{position:relative;overflow:hidden;min-height:clamp(340px,46vw,560px);display:flex;align-items:flex-end;background:#2b2a26;color:#F9F5EA}
+.lp-estate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.lp-estate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,14,0) 25%,rgba(20,18,14,.35) 55%,rgba(20,18,14,.78) 100%)}
+.lp-estate .rail{position:relative;z-index:1;width:100%;padding-block:clamp(34px,5vw,64px) clamp(40px,5vw,64px)}
+.lp-estate h2{color:#FFFDF6;max-width:20ch;font-size:clamp(1.7rem,3.4vw,2.6rem);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.lp-estate p.lp-estate-sub{margin-top:14px;max-width:46ch;font-size:1.2rem;color:#F1EBDC;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.lp-estate .btn{margin-top:24px}
+.lp-estate .btn-primary:hover{background:#FFFDF6;color:var(--oliva);border-color:#FFFDF6}
+.lp-credit{position:absolute;right:12px;bottom:8px;z-index:1;margin:0;font-family:var(--util);font-size:.7rem;letter-spacing:.03em;color:rgba(249,245,234,.7)}
+.lp-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .iv-towns{max-width:60ch;margin:24px auto 0;text-align:center;text-wrap:balance}
 
 /* proof strip */
@@ -103,11 +143,12 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 .iv-done p{margin-top:16px;color:var(--ink-2)}
 .iv-free{margin-top:12px;font-family:var(--util);font-weight:400;font-size:1rem;line-height:1.5;color:var(--ink);text-align:center}
 
-/* how-it-works inside the side panel */
-.panel .steps{gap:18px}
-.panel .steps li{padding:0;gap:16px}
-.panel .steps strong{font-size:1.12rem}
-.panel .steps span{font-size:1.02rem;display:block;margin-top:2px}
+/* sample report beside the form */
+.lp-mini-row{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;margin-top:6px}
+.lp-mini .phone{padding:4px;border-radius:18px}
+.lp-mini .phone img{border-radius:14px}
+.lp-mini li{padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.lp-mini li:last-child{border-bottom:0}
 
 /* photo report */
 .lp-report{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
@@ -170,24 +211,50 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
 <main>
 
-  <section class="rail hero center lp-hero">
-    <p class="label">Exterior care specialists &middot; Broward &amp; south Palm Beach</p>
-    <h1 id="lp-h1" style="margin-top:18px">Exterior care for waterfront and estate homes</h1>
-    <p class="lede"><strong>Your first visit is free.</strong> We walk the whole exterior with you, then send a dated photo report and a written quote. You only pay for work you approve.</p>
-    <p class="lp-plan">Most clients keep it on a monthly or quarterly care plan. We set the schedule with you after the walk-through.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#book">Book your free walk-through</a>
-      <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
+  <section class="rail hero lp-hero">
+    <div class="lp-hero-grid">
+      <div>
+        <p class="label">Exterior care specialists &middot; Broward &amp; south Palm Beach</p>
+        <h1 id="lp-h1" style="margin-top:16px">Exterior care for waterfront and estate homes</h1>
+        <p class="lede">Windows and glass, the house walls, pavers and pool deck, and the dock. Looked after on a schedule, by our own crew.</p>
+        <ul class="lp-ticks">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong style="font-weight:500">Free first walk-through</strong>, with a dated photo report</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A written quote. You pay only for work you approve</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monthly or quarterly care plans, set with you</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="#book">Book your free walk-through</a>
+          <a class="btn btn-ghost" href="tel:+17544322225">Call (754) 432-2225</a>
+        </div>
+      </div>
+      <figure class="lp-hero-fig">
+        <picture>
+          <source type="image/webp" srcset="img/field/van-estate-drive-800.webp 800w, img/field/van-estate-drive-1200.webp 1200w, img/field/van-estate-drive-1600.webp 1600w" sizes="(max-width:880px) 94vw, 560px">
+          <img src="img/field/van-estate-drive-1200.jpg" srcset="img/field/van-estate-drive-800.jpg 800w, img/field/van-estate-drive-1200.jpg 1200w, img/field/van-estate-drive-1600.jpg 1600w" sizes="(max-width:880px) 94vw, 560px" width="1600" height="938" loading="eager" fetchpriority="high" alt="The Amalfi Group estate care van">
+        </picture>
+        <figcaption>Our own uniformed crew arrives in our own van.</figcaption>
+      </figure>
     </div>
   </section>
 
   <ul class="proof" aria-label="What you can count on">
-    <li>Free first walk-through</li>
-    <li>Photo report after every visit</li>
-    <li>Own uniformed crew, our own van</li>
     <li>Fully insured</li>
-    <li>Monthly or quarterly plans</li>
+    <li>Own uniformed crew</li>
+    <li>Our own van and equipment</li>
+    <li>Low pressure on the house</li>
+    <li>Photo report after every visit</li>
   </ul>
+
+  <section class="sec" aria-labelledby="how-h" style="padding-block:clamp(34px,4.4vw,60px) 0">
+    <div class="rail">
+      <h2 id="how-h" class="center" style="font-size:clamp(1.4rem,2.4vw,1.8rem)">How it works</h2>
+      <ol class="lp-steps" style="margin-top:24px">
+        <li><strong>Book a free walk-through</strong><span>Pick a day online or call. We text a two-hour arrival window. You don&rsquo;t need to be home.</span></li>
+        <li><strong>Get a photo report and quote</strong><span>We walk the glass, walls, pavers, pool deck and dock, then send dated photos and a written quote.</span></li>
+        <li><strong>Approve, then relax</strong><span>Our crew does only what you approve, then keeps it up monthly or quarterly, with a report each visit.</span></li>
+      </ol>
+    </div>
+  </section>
 
   <section class="sec" id="book" style="padding-top:clamp(26px,3.4vw,44px)">
     <div class="rail two" style="margin-top:0">
@@ -244,16 +311,6 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
       <aside>
         <div class="panel">
-          <h3>How your first visit works</h3>
-          <ol class="steps" style="margin-top:6px">
-            <li><div><strong>We arrive in the window</strong><span>You pick the day and the time of day. We text a two-hour arrival window, and text again when we are on the way.</span></div></li>
-            <li><div><strong>We walk the whole exterior, free</strong><span>Glass, walls, pavers, pool deck and dock. We note salt film, staining and growth, and anything that needs a closer look.</span></div></li>
-            <li><div><strong>A photo report and a written quote</strong><span>Dated photographs of what we found, with a quote in writing. Nothing is done, and nothing is owed, until you approve it.</span></div></li>
-            <li><div><strong>A schedule that suits the house</strong><span>Our own crew does the work. Most clients then keep it on a monthly or quarterly plan, set with you.</span></div></li>
-          </ol>
-        </div>
-
-        <div class="panel" style="margin-top:22px">
           <h3>Prefer to talk</h3>
           <ul>
             <li style="font-family:var(--display);font-size:1.5rem;letter-spacing:.04em;padding-bottom:4px">
@@ -263,8 +320,33 @@ input[aria-invalid="true"]{border-color:var(--terra)}
             <li>Language assistance in English, German and Albanian.</li>
           </ul>
         </div>
+
+        <div class="panel lp-mini" style="margin-top:22px">
+          <h3>What you receive after the visit</h3>
+          <div class="lp-mini-row">
+            <div class="phone"><img src="img/portal/report.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A sample visit report in the Amalfi client portal, with written findings and photographs stamped with the date and time."></div>
+            <ul>
+              <li>Dated photographs of what we found</li>
+              <li>A written quote before any work starts</li>
+              <li>Easy to share with a house manager</li>
+            </ul>
+          </div>
+          <p class="small" style="margin-top:10px;font-size:.86rem">A sample report from our client portal.</p>
+        </div>
       </aside>
     </div>
+  </section>
+
+  <section class="lp-estate" aria-labelledby="estate-h">
+    <img src="https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=1600&amp;q=75"
+         srcset="https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w, https://images.unsplash.com/photo-1578439297699-eb414262c2de?auto=format&amp;fit=crop&amp;w=1600&amp;q=75 1600w"
+         sizes="100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="A Mediterranean-style waterfront house framed by palm trees.">
+    <div class="rail">
+      <h2 id="estate-h">Waterfront homes need more than a rinse.</h2>
+      <p class="lp-estate-sub">Salt, sun and humidity work on glass, stucco and stone every day. Regular care keeps the house looking the way it should.</p>
+      <a class="btn btn-primary" href="#book">Book your free walk-through</a>
+    </div>
+    <p class="lp-credit">Photo: Claudia Altamimi / <a href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a></p>
   </section>
 
   <section class="sec band" id="services">
@@ -274,10 +356,10 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <h2 style="margin-top:18px">Glass, walls, hardscape and the dock</h2>
       </div>
       <ul class="fixes">
-        <li><strong>Windows &amp; glass</strong><span>Inside and out, with tracks and frames. Impact glass done without blades or abrasives, and salt film taken off before it sets.</span></li>
-        <li><strong>House soft wash &amp; salt rinse</strong><span>Low pressure and the right detergent, so it is safe on stucco and coquina. A fresh-water rinse takes salt off walls, railings and fixtures.</span></li>
-        <li><strong>Pavers, driveway &amp; pool deck</strong><span>Cleaned, joints re-sanded where needed, and sealed. Travertine, concrete, the pool deck and the summer kitchen.</span></li>
-        <li><strong>Dock &amp; seawall rinse</strong><span>A fresh-water rinse of the dock, the seawall cap and the hardware. No chemicals go into the water.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="6" y="4" width="22" height="26"/><path d="M17 4v26M6 17h22"/><path d="M10 13l3-3M21 24l3-3" stroke-linecap="round"/></svg></span><strong>Windows &amp; glass</strong><span>Inside and out, with tracks and frames. Impact glass cleaned without blades or abrasives, and salt film taken off before it sets.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16L17 5l13 11"/><path d="M8 13.5V29h18V13.5"/><path d="M14 23.5c0-1.8 1.6-3.8 1.6-3.8s1.6 2 1.6 3.8a1.6 1.6 0 0 1-3.2 0zM19.5 19c0-1.2 1.1-2.6 1.1-2.6s1.1 1.4 1.1 2.6a1.1 1.1 0 0 1-2.2 0z"/></svg></span><strong>House soft wash &amp; salt rinse</strong><span>Low pressure and the right detergent, gentle on stucco and coquina. A fresh-water rinse takes salt off walls, railings and fixtures.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="4" y="6" width="26" height="22"/><path d="M4 13.3h26M4 20.6h26M12.7 6v7.3M21.3 6v7.3M8.3 13.3v7.3M17 13.3v7.3M25.7 13.3v7.3M12.7 20.6V28M21.3 20.6V28"/></svg></span><strong>Pavers, driveway &amp; pool deck</strong><span>Cleaned, joints re-sanded where needed, and sealed. Travertine, concrete, the pool deck and the summer kitchen.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14h28M3 18h28M8 18v6M17 18v6M26 18v6"/><path d="M3 28c2.2 0 2.8-1.6 5-1.6s2.8 1.6 5 1.6 2.8-1.6 5-1.6 2.8 1.6 5 1.6 2.8-1.6 5-1.6 2 1.6 3 1.6"/></svg></span><strong>Dock &amp; seawall rinse</strong><span>A fresh-water rinse of the dock, the seawall cap and the hardware. No chemicals go into the water.</span></li>
       </ul>
       <p class="center" style="margin-top:30px"><a class="btn btn-primary" href="#book">Book your free walk-through</a></p>
     </div>
@@ -290,10 +372,10 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <h2 style="margin-top:18px">Care for the house, not a one-time wash</h2>
       </div>
       <ul class="fixes">
-        <li><strong>Soft, not blasted</strong><span>No high pressure on stucco, coquina or sealed surfaces. Pressure is kept for driveways, pavers and concrete, where it belongs.</span></li>
-        <li><strong>Documented</strong><span>A dated photo report after every visit. You can see what was done without being home.</span></li>
-        <li><strong>One point of contact</strong><span>One person to call, who knows the house and the schedule. The same crew, in the same van.</span></li>
-        <li><strong>The whole property</strong><span>Many clients have us look after the whole property year-round. <a href="/estates">See estate care</a>.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M17 4c0 0-9 10.5-9 17a9 9 0 0 0 18 0C26 14.5 17 4 17 4z"/><path d="M12.5 21.5a4.5 4.5 0 0 0 4.5 4.5" stroke-linecap="round"/></svg></span><strong>Soft, not blasted</strong><span>No high pressure on stucco, coquina or sealed surfaces. Pressure is kept for driveways, pavers and concrete, where it belongs.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 11h6l2.5-4h9L24 11h6v17H4z"/><circle cx="17" cy="19" r="5"/></svg></span><strong>Documented</strong><span>A dated photo report after every visit. You can see what was done without being home.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="17" cy="11" r="5.5"/><path d="M6 30c0-6.1 4.9-10.5 11-10.5S28 23.9 28 30"/></svg></span><strong>One point of contact</strong><span>One person to call, who knows the house and the schedule. The same crew, in the same van.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 30h28"/><path d="M6 30V15l11-8 11 8v15"/><path d="M13 30v-8h8v8"/><path d="M11 17.5h3M20 17.5h3"/></svg></span><strong>The whole property</strong><span>We can also look after the whole property year-round. <a href="/estates">See estate care</a>.</span></li>
       </ul>
     </div>
   </section>
@@ -357,13 +439,13 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           <p>No. We are exterior care specialists, not a blast-and-go crew. Stucco, coquina, painted and sealed surfaces get low pressure and the right detergent. Pressure is kept for driveways, pavers and concrete, where it belongs.</p>
         </details>
         <details><summary>How do monthly and quarterly plans work?</summary>
-          <p>Most clients keep the house on a monthly or quarterly plan. Which one fits depends on how close the house is to the water and how much glass it has. We set the schedule with you after the walk-through, and you get a photo report after every visit.</p>
+          <p>Most homes do best on a monthly or quarterly plan. Which one fits depends on how close the house is to the water and how much glass it has. We set the schedule with you after the walk-through, and you get a photo report after every visit.</p>
         </details>
         <details><summary>Who does the work?</summary>
           <p>Our own uniformed crew, arriving in the Amalfi service van. You see the same people from one visit to the next, and one person to call about the house. Amalfi is fully insured.</p>
         </details>
         <details><summary>I&rsquo;m away for the season. Can you still look after the house?</summary>
-          <p>Yes. Many of our clients are away for part of the year. Leave a gate code or a house manager&rsquo;s name, and the photo report shows you what was done.</p>
+          <p>Yes. Many owners here are away for part of the year. Leave a gate code or a house manager&rsquo;s name, and the photo report shows you what was done.</p>
         </details>
         <details><summary>What about my plants, the pool and the water?</summary>
           <p>Plants are wetted and protected before we start, and run-off is kept out of the pool and the water. The dock and seawall get a fresh-water rinse only, with no chemicals going into the water.</p>
@@ -440,7 +522,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
    "name": "How do monthly and quarterly plans work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Most clients keep the house on a monthly or quarterly plan. Which one fits depends on how close the house is to the water and how much glass it has. We set the schedule with you after the walk-through, and you get a photo report after every visit."
+    "text": "Most homes do best on a monthly or quarterly plan. Which one fits depends on how close the house is to the water and how much glass it has. We set the schedule with you after the walk-through, and you get a photo report after every visit."
    }
   },
   {
@@ -456,7 +538,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
    "name": "I’m away for the season. Can you still look after the house?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Many of our clients are away for part of the year. Leave a gate code or a house manager’s name, and the photo report shows you what was done."
+    "text": "Yes. Many owners here are away for part of the year. Leave a gate code or a house manager’s name, and the photo report shows you what was done."
    }
   },
   {
