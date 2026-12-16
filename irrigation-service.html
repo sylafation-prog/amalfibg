@@ -251,7 +251,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
               <option>Something else</option>
             </select>
           </div>
-          <div><label for="iv-email">Email <span class="opt">(optional, for your photo report)</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          <div><label for="iv-home">This house is</label><select id="iv-home" name="residency"><option value="">Select one</option><option>My year-round home</option><option>A seasonal or second home</option><option>A home I manage for the owner</option><option>A rental or investment property</option></select></div>
+          <div><label for="iv-email">Email <span class="opt">(for your photo report and quote)</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
           <div class="f-full"><label for="iv-notes">Notes <span class="opt">(optional)</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
           <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it on the visit.</small></span></label></div>
           <div class="iv-hp" aria-hidden="true"><label for="iv-hp">Leave this field empty</label><input id="iv-hp" name="hp_extra" type="text" tabindex="-1" autocomplete="off"></div>
@@ -297,7 +298,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     <div class="rail narrow">
       <div class="center">
         <p class="label">The difference</p>
-        <h2 style="margin-top:18px">Why Broward homeowners switch to Amalfi</h2>
+        <h2 style="margin-top:18px">Why Broward homeowners choose Amalfi</h2>
       </div>
       <table class="vs">
         <thead>
@@ -690,6 +691,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     if(v.email){fd.append('email',v.email);fd.append('replyto',v.email);}
     fd.append('address',v.address);
     fd.append('issue',v.issue||'Not specified');
+    fd.append('home_type',v.residency||'Not specified');
     fd.append('preferred_day',v.dayLabel+(v.dayIso!=='earliest'?' ('+v.dayIso+')':''));
     fd.append('preferred_window',v.window);
     fd.append('urgency',v.urgency);
@@ -745,7 +747,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       dayLabel:dayEl?(dayEl.getAttribute('data-label')||dayEl.value):'',
       window:winEl?winEl.value:'',
       name:val('name'),phone:val('phone'),email:val('email'),
-      address:val('address'),issue:val('issue'),notes:val('notes'),
+      address:val('address'),issue:val('issue'),notes:val('notes'),residency:val('residency'),
       botcheck:form.elements.botcheck&&form.elements.botcheck.checked?'on':'',
       hp:val('hp_extra'),
       carePlan:!!(form.elements.care_plan&&form.elements.care_plan.checked)
@@ -757,8 +759,8 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     if(!v.name){flag(form.elements.name,null,'Please add your name.');}
     if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a mobile number we can text, with the area code.');}
     if(!v.address){flag(form.elements.address,null,'Please add the property address or neighborhood.');}
-    // Email is optional. It is only checked when something was typed.
-    if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right. Fix it, or leave it empty.');}
+    if(!v.email){flag(form.elements.email,null,'Please add your email for the photo report and quote.');}
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
     if(problems.length){
       showError(problems.length===1?problems[0].msg:'A few things are missing: '+problems.map(function(p){return p.msg.replace(/^Please /,'').replace(/\.$/,'');}).join('; ')+'.');
       try{problems[0].focus.focus();}catch(e){}
@@ -806,6 +808,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       notes:'Preferred: '+v.dayLabel+' '+v.window
         +' | Issue: '+(v.issue||'Not specified')
         +' | Address: '+v.address
+        +' | Home: '+(v.residency||'Not specified')
         +' | Notes: '+(v.notes||'none')
         +(v.carePlan?' | Care plan: interested':''),
       botcheck:v.botcheck
