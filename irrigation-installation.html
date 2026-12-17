@@ -7,7 +7,7 @@
 <meta name="description" content="New irrigation systems, redesigns and smart-controller upgrades for homes across Broward County. Pick a day and a window for a complimentary walk-through, and we text to confirm the visit.">
 <link rel="canonical" href="https://amalfibg.com/irrigation-installation">
 <meta name="robots" content="noindex,follow">
-<meta property="og:title" content="New irrigation, designed for the property — Amalfi Group">
+<meta property="og:title" content="New irrigation, designed for the property | Amalfi Group">
 <meta property="og:description" content="New irrigation systems, redesigns and smart-controller upgrades for homes across Broward County. Pick a day and a window for a complimentary walk-through, and we text to confirm the visit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amalfibg.com/irrigation-installation">
@@ -647,7 +647,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       +(d.carePlan?'Care plan: interested\n':'')
       +'Booked on amalfibg.com/irrigation-installation';
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      +'&text='+encodeURIComponent('Irrigation visit — '+d.name)
+      +'&text='+encodeURIComponent('Irrigation visit: '+d.name)
       +'&dates='+ymd+'T'+win[0]+'0000/'+ymd+'T'+win[1]+'0000'
       +'&ctz='+encodeURIComponent(TZ)
       +'&details='+encodeURIComponent(details)
@@ -774,7 +774,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     done.className='iv-done';done.id='iv-done';done.tabIndex=-1;
     done.setAttribute('role','status');
     var lab=document.createElement('p');lab.className='label';lab.textContent='Thank you';
-    var h=document.createElement('h2');h.textContent='Requested — '+v.dayLabel+', '+v.window+'.';
+    var h=document.createElement('h2');h.textContent='Requested: '+v.dayLabel+', '+v.window+'.';
     var p=document.createElement('p');p.textContent='We’ll text you shortly to confirm.';
     var c=document.createElement('p');c.className='small';
     c.appendChild(document.createTextNode('Need us sooner? Call '));
@@ -803,7 +803,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
     var lead={
       name:v.name,company:'Irrigation visit',email:v.email,phone:v.phone,
-      city:String(v.address).slice(0,80),division:'Estates — private residence',urgency:v.urgency,
+      city:String(v.address).slice(0,80),division:'Estates: private residence',urgency:v.urgency,
       notes:'Preferred: '+v.dayLabel+' '+v.window
         +' | Issue: '+(v.issue||'Not specified')
         +' | Address: '+v.address

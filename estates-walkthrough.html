@@ -7,7 +7,7 @@
 <meta name="description" content="A private walk-through of your home: we walk the property with you or your representative and send a written care plan. Complimentary, with no obligation. Choose a few times and we call to confirm.">
 <link rel="canonical" href="https://amalfibg.com/estates-walkthrough">
 <meta name="robots" content="noindex,follow">
-<meta property="og:title" content="A private walk-through of your home — Amalfi Group">
+<meta property="og:title" content="A private walk-through of your home | Amalfi Group">
 <meta property="og:description" content="A private walk-through of your home: we walk the property with you or your representative and send a written care plan. Complimentary, with no obligation. Choose a few times and we call to confirm.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amalfibg.com/estates-walkthrough">
@@ -504,7 +504,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     lead:function(v){
       var forWho=v.forOther&&(v.owner||v.role)?(v.owner||'Owner not named')+(v.role?' ('+v.role+')':''):'';
       return {
-        company:'Estate walk-through',division:'Estates — private residence',urgency:'Ongoing',
+        company:'Estate walk-through',division:'Estates: private residence',urgency:'Ongoing',
         notes:buildNotes(v,[
           ['Residence',v.residence],['Size',v.size],['Features',v.features.join(', ')],
           ['Needs',v.needs],['For',forWho],['Notes',v.notes]
@@ -682,7 +682,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     var win=WINDOWS[s.window]||WINDOWS['Morning 8-11'];
     var ymd=s.iso.replace(/-/g,'');
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      +'&text='+encodeURIComponent(PAGE.calendarTitle+' — '+v.name)
+      +'&text='+encodeURIComponent(PAGE.calendarTitle+': '+v.name)
       +'&dates='+ymd+'T'+win[0]+'0000/'+ymd+'T'+win[1]+'0000'
       +'&ctz='+encodeURIComponent(TZ)
       +'&details='+encodeURIComponent('TO BE CONFIRMED BY PHONE.\n'+details+'\nRequested on amalfibg.com/'+PAGE.path)

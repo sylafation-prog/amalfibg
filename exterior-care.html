@@ -285,7 +285,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
               <label class="chip"><input type="checkbox" name="needs" value="House soft wash / salt rinse"><span>House soft wash / salt rinse</span></label>
               <label class="chip"><input type="checkbox" name="needs" value="Pavers, driveway and pool deck"><span>Pavers, driveway and pool deck</span></label>
               <label class="chip"><input type="checkbox" name="needs" value="Dock and seawall rinse"><span>Dock and seawall rinse</span></label>
-              <label class="chip chip-wide"><input type="checkbox" name="needs" value="Not sure — walk the whole exterior"><span>Not sure &mdash; walk the whole exterior</span></label>
+              <label class="chip chip-wide"><input type="checkbox" name="needs" value="Not sure: walk the whole exterior"><span>Not sure: walk the whole exterior</span></label>
             </div>
           </fieldset>
 
@@ -700,7 +700,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       +(d.notes?'Notes: '+d.notes+'\n':'')
       +'Booked on amalfibg.com/exterior-care';
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      +'&text='+encodeURIComponent('Exterior care walk-through — '+d.name)
+      +'&text='+encodeURIComponent('Exterior care walk-through: '+d.name)
       +'&dates='+ymd+'T'+win[0]+'0000/'+ymd+'T'+win[1]+'0000'
       +'&ctz='+encodeURIComponent(TZ)
       +'&details='+encodeURIComponent(details)
@@ -833,7 +833,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     done.className='iv-done';done.id='iv-done';done.tabIndex=-1;
     done.setAttribute('role','status');
     var lab=document.createElement('p');lab.className='label';lab.textContent='Thank you';
-    var h=document.createElement('h2');h.textContent='Requested — '+v.dayLabel+', '+v.window+'.';
+    var h=document.createElement('h2');h.textContent='Requested: '+v.dayLabel+', '+v.window+'.';
     var p=document.createElement('p');p.textContent='We’ll text you shortly to confirm.';
     var c=document.createElement('p');c.className='small';
     c.appendChild(document.createTextNode('Need us sooner? Call '));
@@ -862,7 +862,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
     var lead={
       name:v.name,company:'Exterior care walk-through',email:v.email,phone:v.phone,
-      city:String(v.address).slice(0,80),division:'Estates — private residence',urgency:v.urgency,
+      city:String(v.address).slice(0,80),division:'Estates: private residence',urgency:v.urgency,
       notes:'Preferred: '+v.dayLabel+' '+v.window
         +' | Needs: '+(v.needs||'Not specified')
         +' | Address: '+v.address

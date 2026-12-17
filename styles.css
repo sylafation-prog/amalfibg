@@ -1,4 +1,4 @@
-/* Amalfi Group — classical symmetry: centred masthead, arched openings, hairline rules.
+/* Amalfi Group, classical symmetry: centred masthead, arched openings, hairline rules.
    Palette: sun-bleached plaster, deep olive (primary, on the van), brass, and majolica blue
    as the ceramic secondary. Division accent flows through --accent (olive by default). */
 :root{
@@ -85,7 +85,7 @@ img{max-width:100%}
   padding-right:max(22px,env(safe-area-inset-right,0px))}
 .narrow{max-width:var(--narrow);margin-inline:auto}
 .sec{padding-block:clamp(60px,8vw,112px)}
-/* limewash: three soft pools of light and shade over the deeper plaster — gradients only */
+/* limewash: three soft pools of light and shade over the deeper plaster, gradients only */
 .band{background-color:var(--stone-deep);
   background-image:
     radial-gradient(ellipse 58% 70% at 14% 18%,var(--wash-hi),transparent 72%),
@@ -137,7 +137,7 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--otton
 @media (max-width:1340px){.tel{display:none}}
 @media (max-width:1220px){nav.main{display:none}.hcta{margin-left:auto}}
 
-/* mobile drawer — CSS only; the checkbox is the state, the label is the burger */
+/* mobile drawer: CSS only; the checkbox is the state, the label is the burger */
 .navtoggle{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;
   width:44px;height:44px;margin-left:4px;margin-right:-8px;cursor:pointer;flex:0 0 auto;border-radius:2px}
@@ -244,7 +244,7 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--otton
 .panel li{padding:9px 0;font-size:1.02rem;color:var(--ink-2)}
 
 /* three-up */
-/* programme cards — grouped service menus, readable instead of one long list */
+/* programme cards: grouped service menus, readable instead of one long list */
 .progs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,26px);margin-top:44px;align-items:start}
 @media (max-width:1000px){.progs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.progs{grid-template-columns:1fr}}
@@ -318,7 +318,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var
 .faq details[open] summary::after{content:"\2013"}
 .faq p{padding-bottom:24px;color:var(--ink-2);max-width:70ch;font-size:1.04rem}
 
-/* client portal — numbered steps, each beside a telephone screen in a plain CSS frame */
+/* client portal: numbered steps, each beside a telephone screen in a plain CSS frame */
 .pfolio{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,64px) clamp(30px,4vw,56px);margin-top:52px;counter-reset:ps}
 .pstep{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:clamp(20px,2.6vw,32px);align-items:center;margin:0}
 .pstep:last-child:nth-child(odd){grid-column:1 / -1;max-width:calc(50% - clamp(15px,2vw,28px));justify-self:center}
@@ -400,11 +400,11 @@ footer a:hover{color:var(--mare)}
 
 /* ── majolica band ─────────────────────────────────────────────
    A hairline strip of lozenges and dots after the Vietri border
-   tiles — two rules and a row of diamonds. The SVG is only a mask;
+   tiles: two rules and a row of diamonds. The SVG is only a mask;
    the colour is --tile, so it follows light and dark mode.
    Usage: <div class="tiles" aria-hidden="true"></div>
    Variants: .tiles.spaced (own vertical margin), .tiles.full
-   (no edge fade — for use inside a .rail). .majolica is an alias. */
+   (no edge fade: for use inside a .rail). .majolica is an alias. */
 .tiles,.majolica{position:relative;display:block;height:28px;width:100%;max-width:var(--rail);margin-inline:auto;
   -webkit-mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent);
   mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent)}

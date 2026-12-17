@@ -1,4 +1,4 @@
-/* Amalfi Group — site analytics and lead tracking.
+/* Amalfi Group, site analytics and lead tracking.
  *
  * Each tool below stays completely inert until its ID is filled in, so this
  * file is safe to deploy before the accounts exist. Nothing loads, no cookies
@@ -58,7 +58,7 @@
     gtag('config', GA4_ID);
   }
 
-  /* ── Microsoft Clarity — heatmaps and session replay ────────────────── */
+  /* ── Microsoft Clarity, heatmaps and session replay ────────────────── */
   if (useClarity) {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -69,7 +69,7 @@
     })(window, document, 'clarity', 'script', CLARITY_ID);
   }
 
-  /* ── Cloudflare Web Analytics — no cookies, no consent banner ───────── */
+  /* ── Cloudflare Web Analytics, no cookies, no consent banner ───────── */
   if (useCF) {
     var cf = document.createElement('script');
     cf.defer = true;

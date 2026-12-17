@@ -1,8 +1,8 @@
-/* Amalfi Group — the short form that sits at the foot of a page.
+/* Amalfi Group: the short form that sits at the foot of a page.
  *
  * Three fields: a name, a number, and a line about the property. It sends to
- * the same two places as the long form on /contact — the portal's lead-intake
- * function, and hello@amalfibg.com through Web3Forms — so an inquiry raised
+ * the same two places as the long form on /contact: the portal's lead-intake
+ * function, and hello@amalfibg.com through Web3Forms, so an inquiry raised
  * here lands in exactly the same place as one raised there.
  *
  * The script does nothing on a page with no .minilead form.

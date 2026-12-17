@@ -754,7 +754,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
       +(d.carePlan?'Care plan: interested\n':'')
       +'Booked on amalfibg.com/irrigation-service';
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      +'&text='+encodeURIComponent('Irrigation visit — '+d.name)
+      +'&text='+encodeURIComponent('Irrigation visit: '+d.name)
       +'&dates='+ymd+'T'+win[0]+'0000/'+ymd+'T'+win[1]+'0000'
       +'&ctz='+encodeURIComponent(TZ)
       +'&details='+encodeURIComponent(details)
@@ -882,7 +882,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     done.className='iv-done';done.id='iv-done';done.tabIndex=-1;
     done.setAttribute('role','status');
     var lab=document.createElement('p');lab.className='label';lab.textContent='Thank you';
-    var h=document.createElement('h2');h.textContent='Requested — '+v.dayLabel+', '+v.window+'.';
+    var h=document.createElement('h2');h.textContent='Requested: '+v.dayLabel+', '+v.window+'.';
     var p=document.createElement('p');p.textContent='We’ll text you shortly to confirm.';
     var c=document.createElement('p');c.className='small';
     c.appendChild(document.createTextNode('Need us sooner? Call '));
@@ -911,7 +911,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
     var lead={
       name:v.name,company:'Irrigation visit',email:v.email,phone:v.phone,
-      city:String(v.address).slice(0,80),division:'Estates — private residence',urgency:v.urgency,
+      city:String(v.address).slice(0,80),division:'Estates: private residence',urgency:v.urgency,
       notes:'Preferred: '+v.dayLabel+' '+v.window
         +' | Issue: '+(v.issue||'Not specified')
         +' | Address: '+v.address
