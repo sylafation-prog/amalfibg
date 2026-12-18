@@ -480,7 +480,7 @@
         <li><a href="tel:+17544322225">(754) 432-2225</a></li>
         <li class="f-text"><a href="sms:+17544322225">Text (754) 432-2225</a></li>
         <li><a href="mailto:hello@amalfibg.com">hello@amalfibg.com</a></li>
-        <li>Fort Lauderdale, Florida</li>
+        <li>302 S Dixie Hwy E<br>Pompano Beach, FL 33060</li>
         <li>Inquiries answered same business day</li>
         <li><a href="https://www.linkedin.com/company/amalfibg/" rel="noopener">LinkedIn</a></li>
         <li><a href="https://www.facebook.com/profile.php?id=61596117256149" rel="noopener">Facebook</a></li>
@@ -507,30 +507,107 @@
    "description": "Estate care in Port Royal, a neighborhood of the City of Naples, Florida, scheduled to City of Naples Code Section 22-37, which permits Sunday lawn maintenance from 8:00 a.m. to 7:00 p.m. but prohibits Sunday tree trimming and removal without a special permit.",
    "url": "https://amalfibg.com/port-royal",
    "provider": {
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "@id": "https://amalfibg.com/#organization",
     "name": "Amalfi Group",
     "alternateName": "Amalfi Building Group",
     "url": "https://amalfibg.com/",
     "email": "hello@amalfibg.com",
-    "telephone": "+1-754-432-2225"
+    "telephone": "+1-754-432-2225",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "302 S Dixie Hwy E",
+     "addressLocality": "Pompano Beach",
+     "postalCode": "33060",
+     "addressRegion": "FL",
+     "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "17:00"
+     }
+    ]
    },
    "areaServed": [
-    {"@type": "City", "name": "Naples", "addressRegion": "FL"},
-    {"@type": "AdministrativeArea", "name": "Collier County, Florida"}
+    {
+     "@type": "City",
+     "name": "Naples",
+     "addressRegion": "FL"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Collier County, Florida"
+    }
    ],
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Estate care in Port Royal, Naples",
     "itemListElement": [
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Year-round estate care program in Port Royal"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Seawall, dock and canal frontage watch in Port Royal"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Grounds scheduling to City of Naples Section 22-37"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Home watch for seasonally closed residences in Port Royal"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Exterior paint and sealant cycles in Port Royal"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Glass, stone and metalwork care in Port Royal"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"After-hours and machinery permit coordination in Naples"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Right-of-way planting review in Naples"}}
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Year-round estate care program in Port Royal"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Seawall, dock and canal frontage watch in Port Royal"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Grounds scheduling to City of Naples Section 22-37"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Home watch for seasonally closed residences in Port Royal"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Exterior paint and sealant cycles in Port Royal"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Glass, stone and metalwork care in Port Royal"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "After-hours and machinery permit coordination in Naples"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Right-of-way planting review in Naples"
+      }
+     }
     ]
    }
   },
@@ -538,22 +615,84 @@
    "@type": "BreadcrumbList",
    "@id": "https://amalfibg.com/port-royal#breadcrumbs",
    "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://amalfibg.com/"},
-    {"@type":"ListItem","position":2,"name":"Locations","item":"https://amalfibg.com/locations"},
-    {"@type":"ListItem","position":3,"name":"Naples","item":"https://amalfibg.com/naples"},
-    {"@type":"ListItem","position":4,"name":"Port Royal","item":"https://amalfibg.com/port-royal"}
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://amalfibg.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Locations",
+     "item": "https://amalfibg.com/locations"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Naples",
+     "item": "https://amalfibg.com/naples"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Port Royal",
+     "item": "https://amalfibg.com/port-royal"
+    }
    ]
   },
   {
    "@type": "FAQPage",
    "@id": "https://amalfibg.com/port-royal#faq",
    "mainEntity": [
-    {"@type":"Question","name":"Can landscapers work on a Sunday in Port Royal, Naples?","acceptedAnswer":{"@type":"Answer","text": "Lawn maintenance, yes. City of Naples Code Section 22-37(b)(2) permits lawn maintenance in residential areas on Sunday from 8:00 a.m. to 7:00 p.m. Tree trimming and tree removal on a Sunday are prohibited without a special permit."}},
-    {"@type":"Question","name":"What are the construction hours in Port Royal, Naples?","acceptedAnswer":{"@type":"Answer","text": "Under City of Naples Code Section 22-37(b)(1), construction is permitted Monday through Saturday excluding holidays: 7:00 a.m. to 6:00 p.m. in residential areas and 6:30 a.m. to 7:00 p.m. in non-residential areas. Sunday construction requires a special permit. Construction hours and grounds hours are set separately in Naples."}},
-    {"@type":"Question","name":"Can work be done outside permitted hours in Naples?","acceptedAnswer":{"@type":"Answer","text": "Yes. Under Section 22-37(b)(3) the building official may permit work during prohibited hours or days on finding that substantial loss or substantial inconvenience would otherwise result to a party in interest and that public health and safety will not be impaired. Each permit lasts no more than three days and is renewable for like periods while the circumstances continue."}},
-    {"@type":"Question","name":"Why does seawall and dock work in Port Royal need separate permission?","acceptedAnswer":{"@type":"Answer","text": "Section 22-37(b)(4) treats continuous operation of pumps, well points, dredges, draglines and similar machinery during prohibited hours as its own category requiring a permit where necessary trade practices or an emergency require it. In a neighborhood created by dredge and fill, where almost every property has a seawall and a dock, that provision governs much of the serious work."}},
-    {"@type":"Question","name":"Are gas leaf blowers still prohibited in the City of Naples?","acceptedAnswer":{"@type":"Answer","text": "Not enforceably. The City prohibited them under Section 22-37, allowing battery or electric units labeled at no more than 65 dBA. Senate Bill 180 preempted local regulation of gas-powered leaf blowers from July 1, 2026, overriding the City's provision as it did those on Key Biscayne and in Miami Beach, South Miami and Pinecrest. Noise limits and hours that apply equally to all equipment still stand."}},
-    {"@type":"Question","name":"Is Port Royal a town with its own rules?","acceptedAnswer":{"@type":"Answer","text": "No. Port Royal is a neighborhood within the City of Naples with no municipal government, no separate ordinance and no official population or boundary figures of its own. Every rule governing work on a house in Port Royal is a City of Naples rule, and permits come from the City Building Department."}}
+    {
+     "@type": "Question",
+     "name": "Can landscapers work on a Sunday in Port Royal, Naples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Lawn maintenance, yes. City of Naples Code Section 22-37(b)(2) permits lawn maintenance in residential areas on Sunday from 8:00 a.m. to 7:00 p.m. Tree trimming and tree removal on a Sunday are prohibited without a special permit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the construction hours in Port Royal, Naples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Under City of Naples Code Section 22-37(b)(1), construction is permitted Monday through Saturday excluding holidays: 7:00 a.m. to 6:00 p.m. in residential areas and 6:30 a.m. to 7:00 p.m. in non-residential areas. Sunday construction requires a special permit. Construction hours and grounds hours are set separately in Naples."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can work be done outside permitted hours in Naples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Under Section 22-37(b)(3) the building official may permit work during prohibited hours or days on finding that substantial loss or substantial inconvenience would otherwise result to a party in interest and that public health and safety will not be impaired. Each permit lasts no more than three days and is renewable for like periods while the circumstances continue."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does seawall and dock work in Port Royal need separate permission?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Section 22-37(b)(4) treats continuous operation of pumps, well points, dredges, draglines and similar machinery during prohibited hours as its own category requiring a permit where necessary trade practices or an emergency require it. In a neighborhood created by dredge and fill, where almost every property has a seawall and a dock, that provision governs much of the serious work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are gas leaf blowers still prohibited in the City of Naples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not enforceably. The City prohibited them under Section 22-37, allowing battery or electric units labeled at no more than 65 dBA. Senate Bill 180 preempted local regulation of gas-powered leaf blowers from July 1, 2026, overriding the City's provision as it did those on Key Biscayne and in Miami Beach, South Miami and Pinecrest. Noise limits and hours that apply equally to all equipment still stand."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Port Royal a town with its own rules?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Port Royal is a neighborhood within the City of Naples with no municipal government, no separate ordinance and no official population or boundary figures of its own. Every rule governing work on a house in Port Royal is a City of Naples rule, and permits come from the City Building Department."
+     }
+    }
    ]
   },
   {
@@ -562,12 +701,42 @@
    "url": "https://amalfibg.com/port-royal",
    "name": "Estate Care in Port Royal, Naples, Florida",
    "inLanguage": "en-US",
-   "isPartOf": {"@id": "https://amalfibg.com/naples"},
-   "publisher": {"@id": "https://amalfibg.com/#organization"}
+   "isPartOf": {
+    "@id": "https://amalfibg.com/naples"
+   },
+   "publisher": {
+    "@id": "https://amalfibg.com/#organization",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "302 S Dixie Hwy E",
+     "addressLocality": "Pompano Beach",
+     "postalCode": "33060",
+     "addressRegion": "FL",
+     "addressCountry": "US"
+    },
+    "telephone": "+1-754-432-2225",
+    "openingHoursSpecification": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "17:00"
+     }
+    ],
+    "@type": "LocalBusiness",
+    "name": "Amalfi Group",
+    "url": "https://amalfibg.com/"
+   }
   }
  ]
 }
-</script>
+  </script>
 
 
 <script src="analytics.js?v=1" defer></script>

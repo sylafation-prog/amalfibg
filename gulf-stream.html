@@ -453,7 +453,7 @@
         <li><a href="tel:+17544322225">(754) 432-2225</a></li>
         <li class="f-text"><a href="sms:+17544322225">Text (754) 432-2225</a></li>
         <li><a href="mailto:hello@amalfibg.com">hello@amalfibg.com</a></li>
-        <li>Fort Lauderdale, Florida</li>
+        <li>302 S Dixie Hwy E<br>Pompano Beach, FL 33060</li>
         <li>Inquiries answered same business day</li>
         <li><a href="https://www.linkedin.com/company/amalfibg/" rel="noopener">LinkedIn</a></li>
         <li><a href="https://www.facebook.com/profile.php?id=61596117256149" rel="noopener">Facebook</a></li>
@@ -480,12 +480,34 @@
    "description": "Year-round estate care in Gulf Stream, Florida, scheduled around the Town's Construction and Maintenance Activities ordinance, under which mowing and pruning are regulated activities and Saturday grounds work is not permitted between 1 December and 1 May.",
    "url": "https://amalfibg.com/gulf-stream",
    "provider": {
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "@id": "https://amalfibg.com/#organization",
     "name": "Amalfi Group",
     "url": "https://amalfibg.com/",
     "email": "hello@amalfibg.com",
-    "telephone": "+1-754-432-2225"
+    "telephone": "+1-754-432-2225",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "302 S Dixie Hwy E",
+     "addressLocality": "Pompano Beach",
+     "postalCode": "33060",
+     "addressRegion": "FL",
+     "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "17:00"
+     }
+    ]
    },
    "areaServed": [
     {
@@ -502,14 +524,62 @@
     "@type": "OfferCatalog",
     "name": "Estate care in Gulf Stream",
     "itemListElement": [
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Year-round estate care program in Gulf Stream"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Grounds and landscape scheduling to the Gulf Stream seasonal ordinance"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Home watch for seasonally closed residences in Gulf Stream"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Exterior paint and sealant cycles in Gulf Stream"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Glass, stone and metalwork care in Gulf Stream"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Seawall, dock and lift watch in Gulf Stream"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Irrigation scheduling and zone audits in Gulf Stream"}},
-     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Contractor coordination and Town registration compliance in Gulf Stream"}}
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Year-round estate care program in Gulf Stream"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Grounds and landscape scheduling to the Gulf Stream seasonal ordinance"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Home watch for seasonally closed residences in Gulf Stream"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Exterior paint and sealant cycles in Gulf Stream"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Glass, stone and metalwork care in Gulf Stream"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Seawall, dock and lift watch in Gulf Stream"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Irrigation scheduling and zone audits in Gulf Stream"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Contractor coordination and Town registration compliance in Gulf Stream"
+      }
+     }
     ]
    }
   },
@@ -517,9 +587,24 @@
    "@type": "BreadcrumbList",
    "@id": "https://amalfibg.com/gulf-stream#breadcrumbs",
    "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://amalfibg.com/"},
-    {"@type":"ListItem","position":2,"name":"Locations","item":"https://amalfibg.com/locations"},
-    {"@type":"ListItem","position":3,"name":"Gulf Stream","item":"https://amalfibg.com/gulf-stream"}
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://amalfibg.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Locations",
+     "item": "https://amalfibg.com/locations"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Gulf Stream",
+     "item": "https://amalfibg.com/gulf-stream"
+    }
    ]
   },
   {
@@ -583,12 +668,38 @@
    "name": "Estate Care in Gulf Stream, Florida",
    "inLanguage": "en-US",
    "publisher": {
-    "@id": "https://amalfibg.com/#organization"
+    "@id": "https://amalfibg.com/#organization",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "302 S Dixie Hwy E",
+     "addressLocality": "Pompano Beach",
+     "postalCode": "33060",
+     "addressRegion": "FL",
+     "addressCountry": "US"
+    },
+    "telephone": "+1-754-432-2225",
+    "openingHoursSpecification": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "17:00"
+     }
+    ],
+    "@type": "LocalBusiness",
+    "name": "Amalfi Group",
+    "url": "https://amalfibg.com/"
    }
   }
  ]
 }
-</script>
+  </script>
 <script src="analytics.js?v=1" defer></script>
 <script src="lead-inline.js" defer></script>
 </body>
