@@ -15,6 +15,15 @@
   var GA4_ID     = 'G-GLF3DRHE00';
   var CLARITY_ID = 'z7fk5iag6l';
 
+  /* Google Ads conversion tracking (account 685-243-1797). Loads through the
+     same gtag.js as GA4, so it adds no extra script. Each label below is one
+     conversion action in Google Ads → Goals → Conversions. */
+  var ADS_ID = 'AW-18597505074';
+  var ADS_CONVERSIONS = {
+    generate_lead: 'ZIqnCIHV0NUdELLQ_aNF',   // Website lead form (Ads tag)
+    call_click:    'mBl-CPiU1NUdELLQ_aNF'    // Website phone tap (Ads tag)
+  };
+
   /* Cloudflare Web Analytics is deliberately left off here. amalfibg.com runs
      on Cloudflare's automatic setup, which injects the beacon server-side, so
      loading it again from this file would double-count every page view. Fill
@@ -56,6 +65,7 @@
     document.head.appendChild(g);
     gtag('js', new Date());
     gtag('config', GA4_ID);
+    gtag('config', ADS_ID);
   }
 
   /* ── Microsoft Clarity, heatmaps and session replay ────────────────── */
@@ -82,6 +92,11 @@
   function track(name, params) {
     if (optedOut) { return; }
     try { if (useGA) { gtag('event', name, params || {}); } } catch (e) {}
+    try {
+      if (useGA && ADS_CONVERSIONS[name]) {
+        gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_CONVERSIONS[name] });
+      }
+    } catch (e) {}
     try { if (useClarity && window.clarity) { window.clarity('event', name); } } catch (e) {}
   }
   window.amalfiTrack = track;
