@@ -289,19 +289,19 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     <div class="rail two" style="margin-top:0">
       <div class="formwrap" id="iv-wrap">
         <h2 style="font-family:var(--display);letter-spacing:.02em;font-size:1.45rem">Book your free system check</h2>
-        <p class="small" style="margin-top:8px">Takes under a minute. Pick a day and a time of day, and we text you a two-hour arrival window.</p>
+        <p class="small" style="margin-top:8px">Takes 20 seconds. Name and phone are all we need. Everything else is optional, and we call to confirm a time.</p>
         <form id="visit" novalidate>
           <fieldset class="f-full iv-set" id="iv-dayset">
-            <legend>Preferred day</legend>
+            <legend>Preferred day <span class="opt">(optional)</span></legend>
             <div class="chips chips-days" id="iv-days">
-              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available" required><span>Earliest available</span></label>
+              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available"><span>Earliest available</span></label>
             </div>
           </fieldset>
 
           <fieldset class="f-full iv-set" id="iv-winset">
-            <legend>Time of day</legend>
+            <legend>Time of day <span class="opt">(optional)</span></legend>
             <div class="chips chips-win">
-              <label class="chip"><input type="radio" name="window" value="Morning 8–11" required><span><b>Morning</b><i>8–11</i></span></label>
+              <label class="chip"><input type="radio" name="window" value="Morning 8–11"><span><b>Morning</b><i>8–11</i></span></label>
               <label class="chip"><input type="radio" name="window" value="Midday 11–2"><span><b>Midday</b><i>11–2</i></span></label>
               <label class="chip"><input type="radio" name="window" value="Afternoon 2–5"><span><b>Afternoon</b><i>2–5</i></span></label>
             </div>
@@ -309,7 +309,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
           <div><label for="iv-name">Name</label><input id="iv-name" name="name" autocomplete="name" required aria-required="true"></div>
           <div><label for="iv-phone">Mobile phone</label><input id="iv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true"></div>
-          <div class="f-full"><label for="iv-address">Property address or neighborhood</label><input id="iv-address" name="address" autocomplete="street-address" required aria-required="true" placeholder="Street address, or simply the neighborhood"></div>
+          <div class="f-full"><label for="iv-address">Property address or neighborhood <span class="opt">(optional)</span></label><input id="iv-address" name="address" autocomplete="street-address" placeholder="Street address, or simply the neighborhood"></div>
           <div>
             <label for="iv-issue">What&rsquo;s going on</label>
             <select id="iv-issue" name="issue">
@@ -325,7 +325,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
             </select>
           </div>
           <div><label for="iv-home">This house is</label><select id="iv-home" name="residency"><option value="">Select one</option><option>My year-round home</option><option>A seasonal or second home</option><option>A home I manage for the owner</option><option>A rental or investment property</option></select></div>
-          <div><label for="iv-email">Email <span class="opt">(for your photo report and quote)</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+          <div><label for="iv-email">Email <span class="opt">(optional, for your photo report)</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
           <div class="f-full"><label for="iv-notes">Notes <span class="opt">(optional)</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="Gate code, house manager&rsquo;s name, which side of the garden."></textarea></div>
           <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it on the visit.</small></span></label></div>
           <div class="iv-hp" aria-hidden="true"><label for="iv-hp">Leave this field empty</label><input id="iv-hp" name="hp_extra" type="text" tabindex="-1" autocomplete="off"></div>
@@ -333,7 +333,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           <p class="f-full iv-error" id="iv-error" role="alert" hidden></p>
           <div class="f-full">
             <button class="btn btn-primary" type="submit" id="iv-submit" style="width:100%;min-height:52px">Book my free system check</button>
-            <p class="iv-free">Free. No obligation. We text to confirm your window.</p>
+            <p class="iv-free">Free. No obligation. We call to confirm your window.</p>
             <p class="small center" style="margin-top:4px">You only pay if you approve work.</p>
             <p class="small center" id="iv-after" hidden style="margin-top:8px">Booking online is fastest after hours. We confirm first thing in the morning.</p>
             <p class="small center" style="margin-top:8px;font-size:.86rem">By booking, you agree to receive texts from Amalfi Group about this visit. Reply STOP to opt out.</p>
@@ -346,7 +346,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <div class="panel">
           <h3>How your first visit works</h3>
           <ol class="steps" style="margin-top:6px">
-            <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><strong>We arrive in the window</strong><span>You pick the day and the time of day. We text a two-hour arrival window, and text again when we are on the way.</span></div></li>
+            <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><strong>We arrive in the window</strong><span>You pick the day and the time of day. We call to confirm a two-hour arrival window, and again when we are on the way.</span></div></li>
             <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5s-6 6.6-6 10.6a6 6 0 0 0 12 0c0-4-6-10.6-6-10.6z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.6"/></svg></span><div><strong>Two of us test every zone, free</strong><span>A manager and a technician walk the system with you. Each zone is run and watched, and the heads, valves, controller and rain sensor are checked.</span></div></li>
             <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg></span><div><strong>A photo report and a written quote</strong><span>Dated photographs of what was found, with a quote in writing. Nothing is repaired, and nothing is owed, until you approve it.</span></div></li>
             <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.6 5.2a4 4 0 0 0-5 5.1L4.5 15.4a1.9 1.9 0 0 0 2.7 2.7l5.1-5.1a4 4 0 0 0 5.1-5l-2.4 2.4-2.2-.6-.6-2.2z"/></svg></span><div><strong>Repairs, usually the same visit</strong><span>Common parts are on the van. Where the county licenses the trade, the repair is carried out by a county-certified irrigation contractor we book and witness.</span></div></li>
@@ -861,13 +861,11 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     };
     var problems=[];
     function flag(el,focusEl,msg){el.setAttribute('aria-invalid','true');problems.push({focus:focusEl||el,msg:msg});}
-    if(!v.dayIso){flag(document.getElementById('iv-dayset'),form.querySelector('input[name="day"]'),'Please choose a day.');}
-    if(!v.window){flag(document.getElementById('iv-winset'),form.querySelector('input[name="window"]'),'Please choose a time window.');}
+    if(!v.dayIso){v.dayIso='earliest';v.dayLabel='Earliest available';}
+    if(!v.window){v.window='Any time';}
     if(!v.name){flag(form.elements.name,null,'Please add your name.');}
-    if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a mobile number we can text, with the area code.');}
-    if(!v.address){flag(form.elements.address,null,'Please add the property address or neighborhood.');}
-    if(!v.email){flag(form.elements.email,null,'Please add your email for the photo report and quote.');}
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
+    if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a phone number with the area code.');}
+        if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
     if(problems.length){
       showError(problems.length===1?problems[0].msg:'A few things are missing: '+problems.map(function(p){return p.msg.replace(/^Please /,'').replace(/\.$/,'');}).join('; ')+'.');
       try{problems[0].focus.focus();}catch(e){}
@@ -883,7 +881,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     done.setAttribute('role','status');
     var lab=document.createElement('p');lab.className='label';lab.textContent='Thank you';
     var h=document.createElement('h2');h.textContent='Requested: '+v.dayLabel+', '+v.window+'.';
-    var p=document.createElement('p');p.textContent='We’ll text you shortly to confirm.';
+    var p=document.createElement('p');p.textContent='We’ll call you shortly to confirm.';
     var c=document.createElement('p');c.className='small';
     c.appendChild(document.createTextNode('Need us sooner? Call '));
     var a=document.createElement('a');a.href='tel:+17544322225';a.textContent='(754) 432-2225';

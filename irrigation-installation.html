@@ -258,16 +258,16 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <p class="small" style="margin-top:8px">Under a minute. Pick a time that suits and we will text to confirm it.</p>
         <form id="visit" novalidate>
           <fieldset class="f-full iv-set" id="iv-dayset">
-            <legend>Preferred day</legend>
+            <legend>Preferred day <span class="opt">(optional)</span></legend>
             <div class="chips chips-days" id="iv-days">
-              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available" required><span>Earliest available</span></label>
+              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available"><span>Earliest available</span></label>
             </div>
           </fieldset>
 
           <fieldset class="f-full iv-set" id="iv-winset">
-            <legend>Preferred window</legend>
+            <legend>Preferred window <span class="opt">(optional)</span></legend>
             <div class="chips chips-win">
-              <label class="chip"><input type="radio" name="window" value="Morning 8–11" required><span><b>Morning</b><i>8–11</i></span></label>
+              <label class="chip"><input type="radio" name="window" value="Morning 8–11"><span><b>Morning</b><i>8–11</i></span></label>
               <label class="chip"><input type="radio" name="window" value="Midday 11–2"><span><b>Midday</b><i>11–2</i></span></label>
               <label class="chip"><input type="radio" name="window" value="Afternoon 2–5"><span><b>Afternoon</b><i>2–5</i></span></label>
             </div>
@@ -275,7 +275,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
 
           <div><label for="iv-name">Name</label><input id="iv-name" name="name" autocomplete="name" required aria-required="true"></div>
           <div><label for="iv-phone">Mobile phone</label><input id="iv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true"></div>
-          <div class="f-full"><label for="iv-address">Property address or neighborhood</label><input id="iv-address" name="address" autocomplete="street-address" required aria-required="true" placeholder="Street address, or simply the neighborhood"></div>
+          <div class="f-full"><label for="iv-address">Property address or neighborhood <span class="opt">(optional)</span></label><input id="iv-address" name="address" autocomplete="street-address" placeholder="Street address, or simply the neighborhood"></div>
           <div>
             <label for="iv-issue">What&rsquo;s going on</label>
             <select id="iv-issue" name="issue">
@@ -290,7 +290,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
               <option>Something else</option>
             </select>
           </div>
-          <div><label for="iv-email">Email</label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="iv-email-hint" required aria-required="true"><p class="iv-hint" id="iv-email-hint">For your photo report and written quote.</p></div>
+          <div><label for="iv-email">Email <span class="opt">(optional, for your photo report)</span></label><input id="iv-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="iv-email-hint"><p class="iv-hint" id="iv-email-hint">For your photo report and written quote.</p></div>
           <div class="f-full"><label for="iv-notes">Notes <span class="opt">optional</span></label><textarea id="iv-notes" name="notes" rows="2" maxlength="600" placeholder="New build or existing garden, gate code, house manager&rsquo;s name."></textarea></div>
           <div class="f-full"><label class="iv-check" for="iv-careplan"><input type="checkbox" id="iv-careplan" name="care_plan" value="interested"><span>I&rsquo;m interested in a seasonal care plan<small>Optional. We&rsquo;ll go through it at the walk-through.</small></span></label></div>
           <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
@@ -309,7 +309,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
         <div class="panel">
           <h3>How it works</h3>
           <ol class="steps" style="margin-top:6px">
-            <li><div><strong>Pick a time</strong><span>Choose a day and a window. We text to confirm it, text again when we are on the way, and arrive within the window.</span></div></li>
+            <li><div><strong>Pick a time</strong><span>Choose a day and a window. We call to confirm it, call again when we are on the way, and arrive within the window.</span></div></li>
             <li><div><strong>We walk the property</strong><span>The house, the planting, sun and shade, and any system already in the ground. The walk-through is complimentary.</span></div></li>
             <li><div><strong>A written design and quote</strong><span>Laid out for the property, with the zones marked, so you can see what you are agreeing to before work starts.</span></div></li>
           </ol>
@@ -753,13 +753,11 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     };
     var problems=[];
     function flag(el,focusEl,msg){el.setAttribute('aria-invalid','true');problems.push({focus:focusEl||el,msg:msg});}
-    if(!v.dayIso){flag(document.getElementById('iv-dayset'),form.querySelector('input[name="day"]'),'Please choose a day.');}
-    if(!v.window){flag(document.getElementById('iv-winset'),form.querySelector('input[name="window"]'),'Please choose a time window.');}
+    if(!v.dayIso){v.dayIso='earliest';v.dayLabel='Earliest available';}
+    if(!v.window){v.window='Any time';}
     if(!v.name){flag(form.elements.name,null,'Please add your name.');}
-    if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a mobile number we can text, with the area code.');}
-    if(!v.address){flag(form.elements.address,null,'Please add the property address or neighborhood.');}
-    if(!v.email){flag(form.elements.email,null,'Please add your email for the visit confirmation.');}
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
+    if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a phone number with the area code.');}
+        if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){flag(form.elements.email,null,'That email address does not look right.');}
     if(problems.length){
       showError(problems.length===1?problems[0].msg:'A few things are missing: '+problems.map(function(p){return p.msg.replace(/^Please /,'').replace(/\.$/,'');}).join('; ')+'.');
       try{problems[0].focus.focus();}catch(e){}
@@ -775,7 +773,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     done.setAttribute('role','status');
     var lab=document.createElement('p');lab.className='label';lab.textContent='Thank you';
     var h=document.createElement('h2');h.textContent='Requested: '+v.dayLabel+', '+v.window+'.';
-    var p=document.createElement('p');p.textContent='We’ll text you shortly to confirm.';
+    var p=document.createElement('p');p.textContent='We’ll call you shortly to confirm.';
     var c=document.createElement('p');c.className='small';
     c.appendChild(document.createTextNode('Need us sooner? Call '));
     var a=document.createElement('a');a.href='tel:+17544322225';a.textContent='(754) 432-2225';
