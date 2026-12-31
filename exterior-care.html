@@ -265,7 +265,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
           <fieldset class="f-full iv-set" id="iv-dayset">
             <legend>Preferred day <span class="opt">(optional)</span></legend>
             <div class="chips chips-days" id="iv-days">
-              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available"><span>Earliest available</span></label>
+              <label class="chip chip-wide"><input type="radio" name="day" value="earliest" data-label="Earliest available (from Tue 5 Jan)"><span>Earliest available (from Tue 5 Jan)</span></label>
             </div>
           </fieldset>
 
@@ -611,7 +611,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
   }
   // First day the office will take a visit. Set it to a date (YYYY-MM-DD) to
   // hold bookings until then, or '' to start from tomorrow.
-  var FIRST_BOOKABLE='2026-12-14';
+  var FIRST_BOOKABLE='2027-01-05';
   function upcomingDays(){
     var base=floridaToday()+86400000,out=[],dt,first;
     if(FIRST_BOOKABLE){
@@ -812,7 +812,7 @@ input[aria-invalid="true"]{border-color:var(--terra)}
     };
     var problems=[];
     function flag(el,focusEl,msg){el.setAttribute('aria-invalid','true');problems.push({focus:focusEl||el,msg:msg});}
-    if(!v.dayIso){v.dayIso='earliest';v.dayLabel='Earliest available';}
+    if(!v.dayIso){v.dayIso='earliest';v.dayLabel='Earliest available (from Tue 5 Jan)';}
     if(!v.window){v.window='Any time';}
     if(!v.name){flag(form.elements.name,null,'Please add your name.');}
     if(v.phone.replace(/\D/g,'').length<10){flag(form.elements.phone,null,'Please add a phone number with the area code.');}
