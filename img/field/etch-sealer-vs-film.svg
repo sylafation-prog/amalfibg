@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 720" width="1180" height="720" font-family="EB Garamond, Georgia, serif" role="img" aria-label="Cross-section illustration comparing a sealed marble surface with one protected by surface film.">
+<rect width="1180" height="720" fill="#F9F5EA"/>
+<rect x="34" y="34" width="1112" height="652" fill="none" stroke="#DCD3C1"/>
+<text x="72" y="96" font-family="Marcellus, Georgia, serif" font-size="31" fill="#241F19">Why a sealer cannot stop an etch, and a film can</text>
+<text x="72" y="126" font-size="16.5" fill="#4F463A">Cross-section through a marble counter. Illustration, not to scale.</text>
+<g transform="translate(72,172)">
+<rect x="0" y="0" width="480" height="472" rx="4" fill="#FFFFFF" stroke="#DCD3C1"/>
+<text x="28" y="42" font-family="Jost, system-ui, sans-serif" font-size="12.5" fill="#9A4B34" letter-spacing=".2em">WHAT MOST HOUSES HAVE</text>
+<text x="28" y="76" font-family="Marcellus, Georgia, serif" font-size="23" fill="#3B5540">Sealed only</text>
+<g transform="translate(300,96)"><path d="M14 0 C25 16 30 25 30 32 a16 16 0 0 1 -32 0 C-2 25 3 16 14 0 Z" fill="#C9A227" opacity=".92"/></g>
+<text x="28" y="126" font-size="15.5" fill="#4F463A">Lemon, wine, vinegar, cleaner</text>
+<text x="28" y="184" font-family="Jost, system-ui, sans-serif" font-size="11.5" fill="#4F463A" letter-spacing=".12em">SEALER SITS BELOW THE SURFACE</text>
+<rect x="28" y="196" width="424" height="118" fill="#E7E3DA" stroke="#CFC8B8"/>
+<g stroke="#C9C1AF" stroke-width="1.6" fill="none" opacity=".95"><path d="M34 224 C120 250 190 212 292 242 S418 284 448 258"/><path d="M30 288 C118 266 188 300 276 278 S398 244 450 274"/></g>
+<rect x="28" y="196" width="424" height="7" fill="#AFC0C9" opacity=".8"/>
+<path d="M162 199 h108" stroke="#8C8369" stroke-width="7" opacity=".85"/>
+<path d="M162 199 h108" stroke="#6F6850" stroke-width="2" opacity=".9"/>
+<text x="280" y="204" font-size="14.5" fill="#9A4B34">polish gone</text>
+<text x="28" y="338" font-family="Jost, system-ui, sans-serif" font-size="11.5" fill="#4F463A" letter-spacing=".12em">MARBLE, CALCIUM CARBONATE</text>
+<text x="28" y="380" font-size="16.5" fill="#9A4B34">The acid never needed to go in. It reacts</text>
+<text x="28" y="406" font-size="16.5" fill="#9A4B34">at the surface, above the sealer, in seconds.</text>
+<text x="28" y="432" font-size="16.5" fill="#4F463A">Polish is gone. Nothing can be drawn back</text>
+<text x="28" y="458" font-size="16.5" fill="#4F463A">out, because material has left the stone.</text>
+</g>
+<g transform="translate(628,172)">
+<rect x="0" y="0" width="480" height="472" rx="4" fill="#FFFFFF" stroke="#DCD3C1"/>
+<text x="28" y="42" font-family="Jost, system-ui, sans-serif" font-size="12.5" fill="#3B5540" letter-spacing=".2em">WHAT STOPS IT</text>
+<text x="28" y="76" font-family="Marcellus, Georgia, serif" font-size="23" fill="#3B5540">Film over the stone</text>
+<g transform="translate(300,96)"><path d="M14 0 C25 16 30 25 30 32 a16 16 0 0 1 -32 0 C-2 25 3 16 14 0 Z" fill="#C9A227" opacity=".92"/></g>
+<text x="28" y="126" font-size="15.5" fill="#4F463A">Lemon, wine, vinegar, cleaner</text>
+<rect x="28" y="178" width="424" height="16" fill="#CFE2EA" stroke="#A9C7D4"/>
+<text x="28" y="168" font-family="Jost, system-ui, sans-serif" font-size="11.5" fill="#4F463A" letter-spacing=".12em">SURFACE PROTECTION FILM</text>
+<rect x="28" y="196" width="424" height="118" fill="#E7E3DA" stroke="#CFC8B8"/>
+<g stroke="#C9C1AF" stroke-width="1.6" fill="none" opacity=".95"><path d="M34 224 C120 250 190 212 292 242 S418 284 448 258"/><path d="M30 288 C118 266 188 300 276 278 S398 244 450 274"/></g>
+<text x="28" y="338" font-family="Jost, system-ui, sans-serif" font-size="11.5" fill="#4F463A" letter-spacing=".12em">MARBLE, CALCIUM CARBONATE</text>
+<text x="28" y="380" font-size="16.5" fill="#3B5540">The acid lands on the film and wipes off.</text>
+<text x="28" y="406" font-size="16.5" fill="#4F463A">Light marking self-heals out of the film</text>
+<text x="28" y="432" font-size="16.5" fill="#4F463A">rather than building up in it. The stone is</text>
+<text x="28" y="458" font-size="16.5" fill="#4F463A">untouched, and the film lifts off later.</text>
+</g>
+<text x="72" y="682" font-family="Jost, system-ui, sans-serif" font-size="13" fill="#C2A86A" letter-spacing=".2em">ILLUSTRATION &#183; AMALFI GROUP &#183; AMALFIBG.COM</text>
+</svg>
